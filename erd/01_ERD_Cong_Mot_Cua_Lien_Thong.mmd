@@ -1,0 +1,84 @@
+erDiagram
+    ho_so_hkd ||--o{ lgsp_outbox_message : "phat sinh ban tin LGSP"
+    ho_so_hkd ||--o| ket_qua_gcn_so : "phat hanh GCN so"
+    ho_so_hkd ||--|{ nhat_ky_bat_bien : "ghi nhat ky bat bien"
+    ho_so_hkd ||--o{ yeu_cau_bo_sung : "yeu cau bo sung"
+    ho_so_hkd ||--|{ nhiem_vu_lien_thong : "phan luong nhiem vu"
+    nhiem_vu_lien_thong ||--o{ yeu_cau_bo_sung : "tam dung tac vu"
+    nhiem_vu_lien_thong ||--|| sub_sla_tracker : "giam sat Sub-SLA"
+
+    ho_so_hkd {
+        uuid ho_so_id PK
+        varchar ma_ho_so UK
+        varchar ten_ho_kinh_doanh
+        varchar cccd_chu_ho
+        varchar nganh_nghe_dk
+        varchar trang_thai
+        decimal tong_sla_ngay
+        timestamp han_tra_ket_qua
+        timestamp created_at
+    }
+    nhiem_vu_lien_thong {
+        uuid nhiem_vu_id PK
+        uuid ho_so_id FK
+        bigint zeebe_job_key UK
+        varchar bo_phan
+        uuid can_bo_xu_ly_id
+        varchar buoc_quy_trinh
+        varchar ket_qua_tham_dinh
+        timestamp started_at
+        timestamp completed_at
+    }
+    sub_sla_tracker {
+        uuid sla_id PK
+        uuid nhiem_vu_id FK
+        decimal han_muc_ngay
+        timestamp thoi_diem_bat_dau
+        bigint pause_total_sec
+        timestamp han_chot_hieu_luc
+        varchar muc_canh_bao
+        boolean da_leo_thang
+    }
+    yeu_cau_bo_sung {
+        uuid ycbs_id PK
+        uuid ho_so_id FK
+        uuid nhiem_vu_id FK
+        int lan_bo_sung
+        text noi_dung_thieu_sot
+        timestamp pause_at
+        timestamp resume_at
+        timestamp han_bo_sung
+        varchar trang_thai
+    }
+    lgsp_outbox_message {
+        uuid msg_id PK
+        uuid ho_so_id FK
+        varchar correlation_id UK
+        varchar dich_vu_dich
+        jsonb payload_json
+        varchar trang_thai_gui
+        int retry_count
+        timestamp next_retry_at
+        varchar ma_so_thue_kq
+    }
+    ket_qua_gcn_so {
+        uuid gcn_id PK
+        uuid ho_so_id FK
+        varchar so_gcn_dkkd UK
+        varchar ma_so_thue
+        varchar nguoi_ky_so
+        char chu_ky_hsm_hash
+        varchar minio_object_key
+        timestamp ngay_phat_hanh
+    }
+    nhat_ky_bat_bien {
+        bigserial audit_id PK
+        uuid ho_so_id FK
+        varchar actor_id
+        varchar actor_role
+        varchar hanh_dong
+        jsonb chi_tiet_json
+        char prev_hash
+        char record_hash
+        timestamp logged_at
+    }
