@@ -1,0 +1,162 @@
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.0.0">
+  <diagram id="chap3_migration_view" name="Implementation and Migration View">
+    <mxGraphModel dx="1320" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="560" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Cột tiêu đề trái -->
+        <mxCell id="hdr_gap" value="Khoảng trống&lt;br&gt;(Gaps)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1F3A56;strokeColor=#162A40;fontColor=#FFFFFF;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="140" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_plat" value="Bình cảnh&lt;br&gt;(Plateaus)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1F3A56;strokeColor=#162A40;fontColor=#FFFFFF;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="20" y="148" width="140" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_del" value="Giao phẩm&lt;br&gt;(Deliverables)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1F3A56;strokeColor=#162A40;fontColor=#FFFFFF;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="20" y="284" width="140" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_wp" value="Gói công việc&lt;br&gt;(Work Packages)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1F3A56;strokeColor=#162A40;fontColor=#FFFFFF;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="20" y="420" width="140" height="92" as="geometry" />
+        </mxCell>
+
+        <!-- Hàng 1: 3 Gaps -->
+        <mxCell id="gap1" value="Gap 1: Thiếu Workflow,&lt;br&gt;Sub-SLA &amp;amp; Audit bất biến" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#EBF7EE;strokeColor=#3B7A63;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=gap;archiType=square;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="263" y="20" width="210" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="gap2" value="Gap 2: Chưa kết nối&lt;br&gt;LGSP (Thuế, VNeID) &amp;amp; HSM" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#EBF7EE;strokeColor=#3B7A63;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=gap;archiType=square;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="619" y="20" width="210" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="gap3" value="Gap 3: Thiếu Dashboard&lt;br&gt;SLA, tối ưu tải &amp;amp; DR" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#EBF7EE;strokeColor=#3B7A63;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=gap;archiType=square;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="975" y="20" width="210" height="86" as="geometry" />
+        </mxCell>
+
+        <!-- Hàng 2: 4 Plateaus -->
+        <mxCell id="p0" value="Plateau 0:&lt;br&gt;Hiện trạng Bán thủ công&lt;br&gt;(Baseline)" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#D5EFE5;strokeColor=#3B7A63;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=plateau;archiType=square;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="185" y="148" width="165" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" value="Plateau 1 (T1–T3):&lt;br&gt;Liên thông Nội bộ &amp;amp; Sub-SLA" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#D5EFE5;strokeColor=#3B7A63;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=plateau;archiType=square;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="386" y="148" width="320" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" value="Plateau 2 (T4–T6):&lt;br&gt;Liên thông LGSP Thuế/VNeID &amp;amp; Ký số" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#D5EFE5;strokeColor=#3B7A63;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=plateau;archiType=square;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="742" y="148" width="320" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" value="Plateau 3 (T7–T9):&lt;br&gt;Kiến trúc Mục tiêu&lt;br&gt;Hoàn chỉnh" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#D5EFE5;strokeColor=#3B7A63;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=plateau;archiType=square;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1098" y="148" width="160" height="92" as="geometry" />
+        </mxCell>
+
+        <!-- Hàng 3: 5 Deliverables -->
+        <mxCell id="del1" value="Hệ thống Một cửa &amp;amp;&lt;br&gt;Workflow Nội bộ" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#FCE8E8;strokeColor=#B05A5A;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=deliverable;archiType=square;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="386" y="284" width="148" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="del2" value="Mô-đun Sub-SLA &amp;amp;&lt;br&gt;Kho Audit Append-Only" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#FCE8E8;strokeColor=#B05A5A;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=deliverable;archiType=square;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="558" y="284" width="148" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="del3" value="Adapter Liên thông&lt;br&gt;LGSP Bất đồng bộ" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#FCE8E8;strokeColor=#B05A5A;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=deliverable;archiType=square;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="742" y="284" width="148" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="del4" value="Mô-đun Ký số &amp;amp;&lt;br&gt;Cấp GCN Điện tử" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#FCE8E8;strokeColor=#B05A5A;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=deliverable;archiType=square;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="914" y="284" width="148" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="del5" value="Dashboard SLA &amp;amp;&lt;br&gt;Quy trình Vận hành" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#FCE8E8;strokeColor=#B05A5A;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=deliverable;archiType=square;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1098" y="284" width="160" height="92" as="geometry" />
+        </mxCell>
+
+        <!-- Hàng 4: 5 Work Packages -->
+        <mxCell id="wp1" value="WP1: Chuẩn hóa QT&lt;br&gt;&amp;amp; Dựng lõi Case/WF" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#FAD6D6;strokeColor=#9B4444;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=workPackage;archiType=rounded;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="386" y="420" width="148" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="wp2" value="WP2: Sub-SLA Engine&lt;br&gt;&amp;amp; Nhật ký Bất biến" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#FAD6D6;strokeColor=#9B4444;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=workPackage;archiType=rounded;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="558" y="420" width="148" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="wp3" value="WP3: Tích hợp LGSP&lt;br&gt;(Thuế, VNeID) + Queue" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#FAD6D6;strokeColor=#9B4444;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=workPackage;archiType=rounded;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="742" y="420" width="148" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="wp4" value="WP4: Ký số HSM/CA&lt;br&gt;&amp;amp; Kho kết quả số" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#FAD6D6;strokeColor=#9B4444;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=workPackage;archiType=rounded;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="914" y="420" width="148" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="wp5" value="WP5: Dashboard SLA,&lt;br&gt;Diễn tập DR &amp;amp; Đào tạo" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#FAD6D6;strokeColor=#9B4444;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=workPackage;archiType=rounded;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1098" y="420" width="160" height="92" as="geometry" />
+        </mxCell>
+
+        <!-- QUAN HỆ: Association (Gap - Plateau) -->
+        <mxCell id="e_g1_p0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.79;entryY=0;entryDx=0;entryDy=0;endArrow=none;strokeColor=#3B536E;strokeWidth=1.2;" edge="1" parent="1" source="gap1" target="p0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_g1_p1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.11;entryY=0;entryDx=0;entryDy=0;endArrow=none;strokeColor=#3B536E;strokeWidth=1.2;" edge="1" parent="1" source="gap1" target="p1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_g2_p1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.89;entryY=0;entryDx=0;entryDy=0;endArrow=none;strokeColor=#3B536E;strokeWidth=1.2;" edge="1" parent="1" source="gap2" target="p1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_g2_p2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.11;entryY=0;entryDx=0;entryDy=0;endArrow=none;strokeColor=#3B536E;strokeWidth=1.2;" edge="1" parent="1" source="gap2" target="p2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_g3_p2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.89;entryY=0;entryDx=0;entryDy=0;endArrow=none;strokeColor=#3B536E;strokeWidth=1.2;" edge="1" parent="1" source="gap3" target="p2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_g3_p3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.22;entryY=0;entryDx=0;entryDy=0;endArrow=none;strokeColor=#3B536E;strokeWidth=1.2;" edge="1" parent="1" source="gap3" target="p3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- QUAN HỆ: Triggering (Plateau -> Plateau) -->
+        <mxCell id="e_p0_p1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;endSize=8;strokeColor=#3B536E;strokeWidth=1.4;" edge="1" parent="1" source="p0" target="p1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p1_p2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;endSize=8;strokeColor=#3B536E;strokeWidth=1.4;" edge="1" parent="1" source="p1" target="p2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p2_p3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;endSize=8;strokeColor=#3B536E;strokeWidth=1.4;" edge="1" parent="1" source="p2" target="p3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- QUAN HỆ: Realization (Deliverable ···▷ Plateau) -->
+        <mxCell id="e_d1_p1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.23;entryY=1;entryDx=0;entryDy=0;dashed=1;endArrow=block;endFill=0;endSize=10;strokeColor=#3B536E;strokeWidth=1.2;" edge="1" parent="1" source="del1" target="p1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_d2_p1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.77;entryY=1;entryDx=0;entryDy=0;dashed=1;endArrow=block;endFill=0;endSize=10;strokeColor=#3B536E;strokeWidth=1.2;" edge="1" parent="1" source="del2" target="p1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_d3_p2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.23;entryY=1;entryDx=0;entryDy=0;dashed=1;endArrow=block;endFill=0;endSize=10;strokeColor=#3B536E;strokeWidth=1.2;" edge="1" parent="1" source="del3" target="p2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_d4_p2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.77;entryY=1;entryDx=0;entryDy=0;dashed=1;endArrow=block;endFill=0;endSize=10;strokeColor=#3B536E;strokeWidth=1.2;" edge="1" parent="1" source="del4" target="p2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_d5_p3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;endArrow=block;endFill=0;endSize=10;strokeColor=#3B536E;strokeWidth=1.2;" edge="1" parent="1" source="del5" target="p3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- QUAN HỆ: Realization (Work Package ···▷ Deliverable) -->
+        <mxCell id="e_w1_d1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;endArrow=block;endFill=0;endSize=10;strokeColor=#3B536E;strokeWidth=1.2;" edge="1" parent="1" source="wp1" target="del1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_w2_d2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;endArrow=block;endFill=0;endSize=10;strokeColor=#3B536E;strokeWidth=1.2;" edge="1" parent="1" source="wp2" target="del2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_w3_d3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;endArrow=block;endFill=0;endSize=10;strokeColor=#3B536E;strokeWidth=1.2;" edge="1" parent="1" source="wp3" target="del3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_w4_d4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;endArrow=block;endFill=0;endSize=10;strokeColor=#3B536E;strokeWidth=1.2;" edge="1" parent="1" source="wp4" target="del4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_w5_d5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;endArrow=block;endFill=0;endSize=10;strokeColor=#3B536E;strokeWidth=1.2;" edge="1" parent="1" source="wp5" target="del5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- QUAN HỆ: Triggering (WP1 -> WP2 -> WP3 -> WP4 -> WP5) -->
+        <mxCell id="e_w1_w2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;endSize=7;strokeColor=#9B4444;strokeWidth=1.2;" edge="1" parent="1" source="wp1" target="wp2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_w2_w3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;endSize=7;strokeColor=#9B4444;strokeWidth=1.2;" edge="1" parent="1" source="wp2" target="wp3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_w3_w4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;endSize=7;strokeColor=#9B4444;strokeWidth=1.2;" edge="1" parent="1" source="wp3" target="wp4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_w4_w5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=block;endFill=1;endSize=7;strokeColor=#9B4444;strokeWidth=1.2;" edge="1" parent="1" source="wp4" target="wp5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

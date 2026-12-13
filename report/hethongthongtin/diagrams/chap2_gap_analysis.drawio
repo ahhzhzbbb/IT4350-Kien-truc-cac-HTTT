@@ -1,0 +1,80 @@
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.0.0">
+  <diagram id="chap2_gap_analysis" name="Gap Analysis">
+    <mxGraphModel dx="1200" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="520" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Cột tiêu đề trái -->
+        <mxCell id="hdr_biz" value="Nghiệp vụ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1F3A56;strokeColor=#162A40;fontColor=#FFFFFF;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="150" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_app" value="Ứng dụng &amp;&lt;br&gt;Dữ liệu" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1F3A56;strokeColor=#162A40;fontColor=#FFFFFF;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="20" y="140" width="150" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_tech" value="Công nghệ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1F3A56;strokeColor=#162A40;fontColor=#FFFFFF;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="20" y="260" width="150" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr_leg" value="Chú giải&lt;br&gt;(Gap Analysis)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1F3A56;strokeColor=#162A40;fontColor=#FFFFFF;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="388" width="150" height="64" as="geometry" />
+        </mxCell>
+
+        <!-- Hàng 1: Nghiệp vụ (4 khối) -->
+        <mxCell id="biz_rm1" value="Chuyển hồ sơ giấy /&lt;br&gt;Zalo nội bộ" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#F6B26B;strokeColor=#B45F06;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=proc;archiType=rounded;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="195" y="26" width="205" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="biz_rm2" value="Nhập tay tờ khai&lt;br&gt;lên Web Thuế" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#F6B26B;strokeColor=#B45F06;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=proc;archiType=rounded;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="26" width="205" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="biz_new1" value="Thẩm định song song&lt;br&gt;(3a || 3b)" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#A7E9AF;strokeColor=#2F855A;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=proc;archiType=rounded;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="645" y="26" width="205" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="biz_new2" value="Pause/Resume &amp;amp;&lt;br&gt;Leo thang Sub-SLA" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#A7E9AF;strokeColor=#2F855A;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=proc;archiType=rounded;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="870" y="26" width="205" height="84" as="geometry" />
+        </mxCell>
+
+        <!-- Hàng 2: Ứng dụng & Dữ liệu (5 khối) -->
+        <mxCell id="app_rm1" value="Excel theo dõi hạn&lt;br&gt;&amp;amp; Zalo / Email" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#F6B26B;strokeColor=#B45F06;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=comp;archiType=square;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="195" y="146" width="164" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="app_keep1" value="PM Một cửa xã&lt;br&gt;(Nâng cấp)" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#B5E8FF;strokeColor=#2B6CB0;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=comp;archiType=square;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="374" y="146" width="164" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="app_new1" value="Workflow Engine &amp;amp;&lt;br&gt;Dịch vụ Sub-SLA" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#A7E9AF;strokeColor=#2F855A;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=comp;archiType=square;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="553" y="146" width="164" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="app_new2" value="LGSP Adapter &amp;amp;&lt;br&gt;Event Bus" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#A7E9AF;strokeColor=#2F855A;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=comp;archiType=square;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="732" y="146" width="164" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="data_new1" value="CSDL Chuẩn &amp;amp;&lt;br&gt;Nhật ký Bất biến" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#A7E9AF;strokeColor=#2F855A;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=passive;archiType=square;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="911" y="146" width="164" height="84" as="geometry" />
+        </mxCell>
+
+        <!-- Hàng 3: Công nghệ (4 khối) -->
+        <mxCell id="tech_keep1" value="Máy trạm Cán bộ xã&lt;br&gt;&amp;amp; USB Token CA" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#B5E8FF;strokeColor=#2B6CB0;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=node;archiType=square;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="195" y="266" width="205" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="tech_keep2" value="Mạng Truyền số liệu&lt;br&gt;Chuyên dùng (TSLCD)" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#B5E8FF;strokeColor=#2B6CB0;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=netw;archiType=square;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="266" width="205" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="tech_new1" value="Cụm Kubernetes &amp;amp;&lt;br&gt;PostgreSQL HA" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#A7E9AF;strokeColor=#2F855A;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=node;archiType=square;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="645" y="266" width="205" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="tech_new2" value="Lưu trữ WORM (MinIO)&lt;br&gt;&amp;amp; Ký số HSM" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#A7E9AF;strokeColor=#2F855A;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=node;archiType=square;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="870" y="266" width="205" height="84" as="geometry" />
+        </mxCell>
+
+        <!-- Hàng 4: Chú giải (Legend) -->
+        <mxCell id="leg_rm" value="Loại bỏ (Chỉ có ở Baseline)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F6B26B;strokeColor=#B45F06;fontColor=#1F2937;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="195" y="396" width="280" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_keep" value="Kế thừa / Nâng cấp (Baseline &amp;amp; Target)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#B5E8FF;strokeColor=#2B6CB0;fontColor=#1F2937;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="495" y="396" width="280" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_new" value="Xây mới (Chỉ có ở Target)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#A7E9AF;strokeColor=#2F855A;fontColor=#1F2937;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="795" y="396" width="280" height="48" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
