@@ -208,18 +208,18 @@ Trong ngôn ngữ ArchiMate, các thành phần ứng dụng ở mức logic đ�
 
 \begin{table}[htbp]
 \centering
-\small
-\begin{tabular}{|p{3.6cm}|p{3.4cm}|p{3.5cm}|p{3.3cm}|}
+\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|p{3.5cm}|p{3.3cm}|p{3.5cm}|p{3.3cm}|}
 \hline
 \textbf{Thành phần Ứng dụng} & \textbf{Tạo phẩm (Artifact)} & \textbf{Node / System Software triển khai} & \textbf{Kết nối \& Luồng dữ liệu chính} \\
 \hline
-Cổng DVC Hộ kinh doanh; Bàn làm việc Cán bộ; Dashboard SLA Lãnh đạo & \texttt{one-stop-ui-bundle.tar} & Cụm Kubernetes App \& Workflow Cluster (phục vụ qua DMZ WAF \& API Gateway) & Giao tiếp HTTPS/TLS 1.3 từ máy trạm xã và thiết bị công dân vào API Gateway. \\
+Cổng DVC Hộ kinh doanh; Bàn làm việc Cán bộ; Dashboard SLA Lãnh đạo & \texttt{one-stop-ui-\allowbreak bundle.tar} & Cụm Kubernetes App \& Workflow Cluster (phục vụ qua DMZ WAF \& API Gateway) & Giao tiếp HTTPS/TLS 1.3 từ máy trạm xã và thiết bị công dân vào API Gateway. \\
 \hline
-Phân hệ Quản lý Hồ sơ; Workflow Engine; Dịch vụ Sub-SLA; Dịch vụ Thông báo & \texttt{case-sla-orchestrator.jar} & Cụm Kubernetes App \& Workflow Cluster (\textit{Zeebe / Camunda Runtime}) & Đọc/ghi trạng thái xuống \textit{PostgreSQL 16 HA}; phát/nhận sự kiện qua \textit{Kafka / RabbitMQ}. \\
+Phân hệ Quản lý Hồ sơ; Workflow Engine; Dịch vụ Sub-SLA; Dịch vụ Thông báo & \texttt{case-sla-\allowbreak orchestrator.jar} & Cụm Kubernetes App \& Workflow Cluster (\textit{Zeebe / Camunda Runtime}) & Đọc/ghi trạng thái xuống \textit{PostgreSQL 16 HA}; phát/nhận sự kiện qua \textit{Kafka / RabbitMQ}. \\
 \hline
-Dịch vụ Nhật ký Bất biến (Audit Log) & \texttt{immutable-audit-service.jar} & Cụm Kubernetes App \& Workflow Cluster & Tiêu thụ sự kiện bất đồng bộ từ \textit{Message Broker}; ghi nối tiếp kèm chuỗi băm vào \textit{MinIO WORM}. \\
+Dịch vụ Nhật ký Bất biến (Audit Log) & \texttt{immutable-audit-\allowbreak service.jar} & Cụm Kubernetes App \& Workflow Cluster & Tiêu thụ sự kiện bất đồng bộ từ \textit{Message Broker}; ghi nối tiếp kèm chuỗi băm vào \textit{MinIO WORM}. \\
 \hline
-Bộ Tích hợp Trục LGSP (Retry/DLQ); Kết nối Ký số HSM & \texttt{lgsp-tax-vneid-adapter.jar} & Nút Bảo mật Liên thông LGSP \& HSM Client (\textit{mTLS}) & Đọc bản tin Outbox từ \textit{Message Broker}, truyền qua \textit{Mạng TSLCD} tới Thuế, VNeID, DVCQG và HSM. \\
+Bộ Tích hợp Trục LGSP (Retry/DLQ); Kết nối Ký số HSM & \texttt{lgsp-tax-vneid-\allowbreak adapter.jar} & Nút Bảo mật Liên thông LGSP \& HSM Client (\textit{mTLS}) & Đọc bản tin Outbox từ \textit{Message Broker}, truyền qua \textit{Mạng TSLCD} tới Thuế, VNeID, DVCQG và HSM. \\
 \hline
 \end{tabular}
 \caption{Ma trận ánh xạ triển khai giữa tầng Ứng dụng và tầng Công nghệ}
@@ -257,24 +257,31 @@ Cấu trúc mô hình hóa trên Hình~\ref{fig:chap3-migration-view} được t
 
 Để bảo đảm tính liên kết xuyên suốt giữa các View trong Chương~3, Bảng~\ref{tab:chap3-migration-mapping} ánh xạ chi tiết từng \textit{Plateau}, \textit{Gap}, \textit{Work Package} và \textit{Deliverable} sang các thành phần tầng Ứng dụng và Công nghệ tương ứng sẽ được bàn giao ở mỗi mốc.
 
-\begin{table}[htbp]
-\centering
-\small
-\begin{tabular}{|p{2.2cm}|p{2.2cm}|p{2.5cm}|p{2.8cm}|p{3.5cm}|}
+{\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|p{2.2cm}|p{2.2cm}|p{2.5cm}|p{2.7cm}|p{3.6cm}|}
 \hline
 \textbf{Plateau đích} & \textbf{Gap được đóng} & \textbf{Work Package} & \textbf{Deliverable} & \textbf{Thành phần Application / Technology được bàn giao} \\
 \hline
-\multirow{2}{2.2cm}{Plateau 1: Liên thông Nội bộ \& Sub-SLA (T1--T3)} & \multirow{2}{2.2cm}{Gap 1: Thiếu Workflow, Sub-SLA \& Audit bất biến} & WP1: Chuẩn hóa quy trình \& Dựng lõi Case + Workflow & Hệ thống Một cửa \& Workflow Liên thông Nội bộ & Cổng DVC HKD, Bàn làm việc Cán bộ, Case Mgmt, Workflow Engine (\textit{Zeebe/Camunda}), PostgreSQL HA, DMZ WAF/API Gateway. \\
-\cline{3-5}
- & & WP2: Xây dựng Sub-SLA Engine \& Nhật ký Bất biến & Mô-đun Sub-SLA \& Kho Audit Append-Only & Dịch vụ Giám sát Sub-SLA, Dịch vụ Thông báo Đa kênh, Dịch vụ Nhật ký Bất biến (\texttt{immutable-audit-service.jar}), Lưu trữ MinIO WORM. \\
+\endfirsthead
 \hline
-\multirow{2}{2.2cm}{Plateau 2: Liên thông LGSP Thuế/VNeID \& Ký số (T4--T6)} & \multirow{2}{2.2cm}{Gap 2: Chưa kết nối tự động LGSP \& HSM} & WP3: Tích hợp Trục LGSP (Thuế, VNeID, DVCQG) + Queue & Adapter Liên thông LGSP Bất đồng bộ & Cụm Message Broker (\textit{Kafka/RabbitMQ}), Bộ Tích hợp LGSP (\texttt{lgsp-tax-vneid-adapter.jar}), Nút Bảo mật LGSP \& mTLS qua Mạng TSLCD. \\
-\cline{3-5}
- & & WP4: Tích hợp Ký số HSM/CA \& Kho kết quả điện tử & Mô-đun Ký số \& Cấp GCN Điện tử & Tích hợp Dịch vụ Ký số HSM/CA, Kho Tài liệu \& Kết quả Điện tử (DMS) trên MinIO. \\
+\textbf{Plateau đích} & \textbf{Gap được đóng} & \textbf{Work Package} & \textbf{Deliverable} & \textbf{Thành phần Application / Technology được bàn giao} \\
 \hline
-Plateau 3: Kiến trúc Mục tiêu Hoàn chỉnh (T7--T9) & Gap 3: Thiếu Dashboard SLA, tối ưu tải \& DR & WP5: Dashboard Lãnh đạo, Diễn tập DR \& Đào tạo xã & Dashboard SLA \& Quy trình Vận hành Chuẩn & Dashboard Giám sát SLA Lãnh đạo, cơ chế Failover/DR cho PostgreSQL HA \& Kubernetes, tài liệu vận hành chuẩn tại xã/phường. \\
+\endhead
 \hline
-\end{tabular}
+\multicolumn{5}{r}{\textit{(Xem tiếp trang sau)}} \\
+\endfoot
+\hline
 \caption{Ánh xạ mô hình Implementation and Migration sang tầng Ứng dụng và Công nghệ}
 \label{tab:chap3-migration-mapping}
-\end{table}
+\endlastfoot
+Plateau 1: Liên thông Nội bộ \& Sub-SLA (T1--T3) & Gap 1: Thiếu Workflow, Sub-SLA \& Audit bất biến & WP1: Chuẩn hóa quy trình \& Dựng lõi Case + Workflow & Hệ thống Một cửa \& Workflow Liên thông Nội bộ & Cổng DVC HKD, Bàn làm việc Cán bộ, Case Mgmt, Workflow Engine (\textit{Zeebe/Camunda}), PostgreSQL HA, DMZ WAF/API Gateway. \\
+\hline
+Plateau 1 (tiếp) & Gap 1 (tiếp) & WP2: Xây dựng Sub-SLA Engine \& Nhật ký Bất biến & Mô-đun Sub-SLA \& Kho Audit Append-Only & Dịch vụ Giám sát Sub-SLA, Dịch vụ Thông báo Đa kênh, Dịch vụ Nhật ký Bất biến (\texttt{immutable-\allowbreak audit-\allowbreak service.jar}), Lưu trữ MinIO WORM. \\
+\hline
+Plateau 2: Liên thông LGSP Thuế/VNeID \& Ký số (T4--T6) & Gap 2: Chưa kết nối tự động LGSP \& HSM & WP3: Tích hợp Trục LGSP (Thuế, VNeID, DVCQG) + Queue & Adapter Liên thông LGSP Bất đồng bộ & Cụm Message Broker (\textit{Kafka/RabbitMQ}), Bộ Tích hợp LGSP (\texttt{lgsp-tax-\allowbreak vneid-\allowbreak adapter.jar}), Nút Bảo mật LGSP \& mTLS qua Mạng TSLCD. \\
+\hline
+Plateau 2 (tiếp) & Gap 2 (tiếp) & WP4: Tích hợp Ký số HSM/CA \& Kho kết quả điện tử & Mô-đun Ký số \& Cấp GCN Điện tử & Tích hợp Dịch vụ Ký số HSM/CA, Kho Tài liệu \& Kết quả Điện tử (DMS) trên MinIO. \\
+\hline
+Plateau 3: Kiến trúc Mục tiêu Hoàn chỉnh (T7--T9) & Gap 3: Thiếu Dashboard SLA, tối ưu tải \& DR & WP5: Dashboard Lãnh đạo, Diễn tập DR \& Đào tạo xã & Dashboard SLA \& Quy trình Vận hành Chuẩn & Dashboard Giám sát SLA Lãnh đạo, cơ chế Failover/DR cho PostgreSQL HA \& Kubernetes, tài liệu vận hành chuẩn tại xã/phường. \\
+\end{longtable}
+}

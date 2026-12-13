@@ -93,13 +93,23 @@ Dựa trên thực trạng vận hành thủ công rời rạc tại UBND xã/ph
 
 Bảng~\ref{tab:chap2-gap-matrix} trình bày chi tiết ma trận đối chiếu đa tầng giữa kiến trúc hiện trạng và kiến trúc mục tiêu của hệ thống Cổng Một cửa liên thông.
 
-\begin{table}[htbp]
-\centering
-\small
-\begin{tabular}{|p{2.0cm}|p{2.8cm}|p{3.0cm}|p{2.9cm}|p{2.5cm}|}
+{\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|p{2.0cm}|p{2.8cm}|p{3.0cm}|p{2.9cm}|p{2.5cm}|}
 \hline
 \textbf{Tầng / Hạng mục} & \textbf{Hiện trạng (Baseline)} & \textbf{Mục tiêu (Target)} & \textbf{Khoảng trống (Gap)} & \textbf{Hướng xử lý} \\
 \hline
+\endfirsthead
+\hline
+\textbf{Tầng / Hạng mục} & \textbf{Hiện trạng (Baseline)} & \textbf{Mục tiêu (Target)} & \textbf{Khoảng trống (Gap)} & \textbf{Hướng xử lý} \\
+\hline
+\endhead
+\hline
+\multicolumn{5}{r}{\textit{(Xem tiếp trang sau)}} \\
+\endfoot
+\hline
+\caption{Ma trận phân tích khoảng cách đa tầng giữa Baseline và Target}
+\label{tab:chap2-gap-matrix}
+\endlastfoot
 \textbf{Nghiệp vụ:} Luân chuyển \& Thẩm định & Chuyển hồ sơ giấy/Zalo sang Kinh tế; xin ý kiến Địa chính qua phiếu giấy; xử lý tuần tự thiếu kiểm soát. & Thẩm định song song nhánh ĐKKD \& Chủ hộ ($3a$) và nhánh Địa điểm \& Điều kiện ($3b$) trên nền tảng số, có rẽ nhánh bổ sung và leo thang. & Thiếu quy trình liên thông số hóa giữa nhiều bộ phận; không phân định rạch ròi trách nhiệm và thời hạn theo từng chặng. & \textbf{Loại bỏ} bước giấy/Zalo; \textbf{Xây mới} luồng $3a \parallel 3b$ và ngoại lệ A, B. \\
 \hline
 \textbf{Nghiệp vụ:} Liên thông cấp MST & Cán bộ nhập lại tờ khai thủ công lên Web Thuế sau khi tiếp nhận tại xã. & Tự động đồng bộ hồ sơ sang Cơ quan Thuế Khu vực qua trục LGSP và nhận kết quả Mã số thuế về hệ thống. & Nhập liệu lặp lại (vi phạm nguyên tắc NT1), tốn thời gian và dễ sai sót dữ liệu. & \textbf{Loại bỏ} thao tác nhập tay lên Web Thuế; \textbf{Xây mới} bước liên thông số. \\
@@ -111,11 +121,8 @@ Bảng~\ref{tab:chap2-gap-matrix} trình bày chi tiết ma trận đối chiế
 \textbf{Dữ liệu:} Hồ sơ, SLA \& Truy vết & Tệp văn bản, bảng tính Excel rời rạc, cập nhật trạng thái ghi đè, dễ sửa xóa, khó quy trách nhiệm. & CSDL quan hệ chuẩn hóa (\textit{Hồ sơ, Nhiệm vụ, Đồng hồ Sub-SLA, Outbox}) kết hợp Kho Tài liệu (DMS) và Nhật ký Bất biến (\textit{Append-Only Hash}). & Thiếu dữ liệu cấu trúc thống nhất theo từng chặng và thiếu bằng chứng chống chối bỏ khi thanh tra, giải trình. & \textbf{Xây mới} mô hình dữ liệu dùng chung và Dịch vụ Nhật ký Bất biến. \\
 \hline
 \textbf{Công nghệ:} Hạ tầng triển khai \& Ký số & Máy trạm cán bộ xã kết nối mạng cục bộ và USB Token CA đơn lẻ; đã có đường truyền TSLCD nhưng chưa khai thác đồng bộ. & Cụm Kubernetes App \& Workflow Cluster, Message Broker, PostgreSQL HA, Lưu trữ WORM (MinIO) tại Cloud Tỉnh kết nối qua TSLCD và Ký số tập trung HSM/CA. & Hạ tầng tại xã phân tán, thiếu tính sẵn sàng cao (HA), thiếu vùng DMZ bảo mật và kho lưu trữ khóa ghi WORM. & \textbf{Kế thừa} máy trạm xã \& mạng TSLCD; \textbf{Xây mới} cụm Cloud K8s, HA DB và WORM. \\
-\hline
-\end{tabular}
-\caption{Ma trận phân tích khoảng cách đa tầng giữa Baseline và Target}
-\label{tab:chap2-gap-matrix}
-\end{table}
+\end{longtable}
+}
 
 Hình~\ref{fig:chap2-gap-analysis} minh họa trực quan các thành phần bị loại bỏ, kế thừa nâng cấp và xây mới trên ba tầng Nghiệp vụ, Ứng dụng và Công nghệ.
 
@@ -189,13 +196,23 @@ GĐ3 (T7--T9) & Plateau 3 (Mục tiêu hoàn chỉnh) & Dashboard SLA Lãnh đ�
 
 Toàn bộ lộ trình trên được cụ thể hóa thành \textbf{5 gói công việc (Work Packages -- WP1 đến WP5)} với sản phẩm bàn giao và mối quan hệ phụ thuộc được tổng hợp trong Bảng~\ref{tab:chap2-work-packages}.
 
-\begin{table}[htbp]
-\centering
-\small
-\begin{tabular}{|p{1.1cm}|p{2.7cm}|p{2.8cm}|p{1.4cm}|p{2.5cm}|p{2.3cm}|}
+{\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|p{1.1cm}|p{2.7cm}|p{2.8cm}|p{1.4cm}|p{2.5cm}|p{2.3cm}|}
 \hline
 \textbf{Mã WP} & \textbf{Tên Work Package} & \textbf{Nội dung chính} & \textbf{Giai đoạn} & \textbf{Giao phẩm (Deliverable)} & \textbf{Phụ thuộc (Dependencies)} \\
 \hline
+\endfirsthead
+\hline
+\textbf{Mã WP} & \textbf{Tên Work Package} & \textbf{Nội dung chính} & \textbf{Giai đoạn} & \textbf{Giao phẩm (Deliverable)} & \textbf{Phụ thuộc (Dependencies)} \\
+\hline
+\endhead
+\hline
+\multicolumn{6}{r}{\textit{(Xem tiếp trang sau)}} \\
+\endfoot
+\hline
+\caption{Danh mục các Work Package và quan hệ phụ thuộc trong lộ trình chuyển đổi}
+\label{tab:chap2-work-packages}
+\endlastfoot
 WP1 & Chuẩn hóa quy trình \& Dựng lõi Case + Workflow & Mô hình hóa luồng BPMN thực thi trên Workflow Engine; xây dựng Cổng DVC, Bàn làm việc và quản lý hồ sơ. & GĐ1 (T1--T3) & Hệ thống Một cửa \& Workflow Liên thông Nội bộ & Phê duyệt quy trình nghiệp vụ liên thông cấp xã. \\
 \hline
 WP2 & Xây dựng Sub-SLA Engine \& Nhật ký Bất biến & Phát triển bộ đếm Sub-SLA theo chặng (80\%/100\%, Pause/Resume) và dịch vụ Audit Log ghi nối tiếp (WORM). & GĐ1 (T1--T3) & Mô-đun Sub-SLA \& Kho Audit Append-Only & Phụ thuộc \textbf{WP1} (cần sự kiện chuyển bước và định danh Case/Task). \\
@@ -205,10 +222,7 @@ WP3 & Tích hợp Trục LGSP (Thuế, VNeID, DVCQG) + Queue & Xây dựng Event
 WP4 & Tích hợp Ký số HSM/CA \& Kho kết quả điện tử & Kết nối dịch vụ ký số tập trung (HSM/CA), đóng dấu phát hành và lưu trữ GCN ĐKKD điện tử trong DMS. & GĐ2 (T4--T6) & Mô-đun Ký số \& Cấp GCN Điện tử & Phụ thuộc \textbf{WP1, WP3} (cần kết quả thẩm định và MST từ Thuế để phát hành GCN). \\
 \hline
 WP5 & Dashboard Lãnh đạo, Diễn tập DR \& Đào tạo xã & Xây dựng Dashboard điều hành SLA, tối ưu hiệu năng, diễn tập sao lưu/phục hồi (DR) và đào tạo cán bộ. & GĐ3 (T7--T9) & Dashboard SLA \& Quy trình Vận hành Chuẩn & Phụ thuộc \textbf{WP1--WP4} (cần dữ liệu vận hành và nhật ký đầy đủ toàn trình). \\
-\hline
-\end{tabular}
-\caption{Danh mục các Work Package và quan hệ phụ thuộc trong lộ trình chuyển đổi}
-\label{tab:chap2-work-packages}
-\end{table}
+\end{longtable}
+}
 
 Qua Bảng~\ref{tab:chap2-work-packages}, đường găng triển khai (\textit{Critical Path}) nằm ở chuỗi $\text{WP1} \rightarrow \text{WP2} \rightarrow \text{WP3} \rightarrow \text{WP4} \rightarrow \text{WP5}$. Trong đó, việc hoàn thành sớm \textbf{WP1} và \textbf{WP2} trong 3 tháng đầu đóng vai trò quyết định, giúp ổn định lõi điều phối nội bộ trước khi bước sang giai đoạn tích hợp bên ngoài vốn phụ thuộc nhiều vào thủ tục kết nối hành chính và hạ tầng trục LGSP của tỉnh.
