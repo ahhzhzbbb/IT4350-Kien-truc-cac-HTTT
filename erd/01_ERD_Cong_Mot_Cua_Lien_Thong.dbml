@@ -1,0 +1,84 @@
+// ERD 01: Cổng "Một cửa" cấp xã/phường — Biến thể B (Liên thông)
+// Nhất quán với ArchiMate View 09 (Data Architecture) & ADR-01, ADR-02, ADR-03
+
+Table ho_so_hkd {
+  ho_so_id uuid [pk]
+  ma_ho_so varchar(32) [unique, not null]
+  ten_ho_kinh_doanh varchar(255) [not null]
+  cccd_chu_ho varchar(12) [not null]
+  nganh_nghe_dk varchar(120) [not null]
+  trang_thai varchar(32) [not null, note: 'TIEP_NHAN | DANG_THAM_DINH | CHO_BO_SUNG | CHO_THUE | DA_TRA_KQ | TU_CHOI']
+  tong_sla_ngay decimal(3,1) [default: 4.0]
+  han_tra_ket_qua timestamp [not null]
+  created_at timestamp [not null]
+}
+
+Table nhiem_vu_lien_thong {
+  nhiem_vu_id uuid [pk]
+  ho_so_id uuid [not null, ref: > ho_so_hkd.ho_so_id]
+  zeebe_job_key bigint [unique, not null]
+  bo_phan varchar(32) [not null, note: 'MOT_CUA | KINH_TE | DIA_CHINH | THUE_LGSP | LANH_DAO | VAN_THU']
+  can_bo_xu_ly_id uuid
+  buoc_quy_trinh varchar(64) [not null]
+  ket_qua_tham_dinh varchar(32) [not null, note: 'DANG_XU_LY | DAT | YEU_CAU_BO_SUNG | KHONG_DAT']
+  started_at timestamp [not null]
+  completed_at timestamp
+}
+
+Table sub_sla_tracker {
+  sla_id uuid [pk]
+  nhiem_vu_id uuid [unique, not null, ref: - nhiem_vu_lien_thong.nhiem_vu_id]
+  han_muc_ngay decimal(3,1) [not null, note: '0.5 | 1.5 | 1.0']
+  thoi_diem_bat_dau timestamp [not null]
+  pause_total_sec bigint [default: 0]
+  han_chot_hieu_luc timestamp [not null]
+  muc_canh_bao varchar(24) [not null, note: 'BINH_THUONG | CANH_BAO_80 | QUA_HAN_100 | TAM_DUNG']
+  da_leo_thang boolean [default: false]
+}
+
+Table yeu_cau_bo_sung {
+  ycbs_id uuid [pk]
+  ho_so_id uuid [not null, ref: > ho_so_hkd.ho_so_id]
+  nhiem_vu_id uuid [not null, ref: > nhiem_vu_lien_thong.nhiem_vu_id]
+  lan_bo_sung int [not null]
+  noi_dung_thieu_sot text [not null]
+  pause_at timestamp [not null]
+  resume_at timestamp
+  han_bo_sung timestamp [not null, note: '+15 ngày làm việc']
+  trang_thai varchar(24) [not null, note: 'CHO_HKD | DA_BO_SUNG | QUA_HAN_TU_CHOI']
+}
+
+Table lgsp_outbox_message {
+  msg_id uuid [pk]
+  ho_so_id uuid [not null, ref: > ho_so_hkd.ho_so_id]
+  correlation_id varchar(64) [unique, not null]
+  dich_vu_dich varchar(64) [not null, note: 'THUE_CAP_MST | VNEID_VERIFY']
+  payload_json jsonb [not null]
+  trang_thai_gui varchar(24) [not null, note: 'PENDING | SENT | ACKED | RETRYING | DLQ']
+  retry_count int [default: 0]
+  next_retry_at timestamp
+  ma_so_thue_kq varchar(20)
+}
+
+Table ket_qua_gcn_so {
+  gcn_id uuid [pk]
+  ho_so_id uuid [unique, not null, ref: - ho_so_hkd.ho_so_id]
+  so_gcn_dkkd varchar(32) [unique, not null]
+  ma_so_thue varchar(20) [not null]
+  nguoi_ky_so varchar(128) [not null]
+  chu_ky_hsm_hash char(64) [not null]
+  minio_object_key varchar(255) [not null]
+  ngay_phat_hanh timestamp [not null]
+}
+
+Table nhat_ky_bat_bien {
+  audit_id bigserial [pk]
+  ho_so_id uuid [not null, ref: > ho_so_hkd.ho_so_id]
+  actor_id varchar(64) [not null]
+  actor_role varchar(64) [not null]
+  hanh_dong varchar(64) [not null]
+  chi_tiet_json jsonb [not null]
+  prev_hash char(64) [not null]
+  record_hash char(64) [not null]
+  logged_at timestamp [not null]
+}

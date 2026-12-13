@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Defs_BPMN_01_LienThong"
+  targetNamespace="http://hust.edu.vn/it4350/cong-mot-cua-bien-the-b">
+
+  <bpmn:collaboration id="Collab_Main">
+    <bpmn:participant id="Part_HKD" name="Hộ kinh doanh (Công dân)" processRef="Proc_HKD" />
+    <bpmn:participant id="Part_Portal" name="Cổng Một cửa Xã/Phường — Biến thể B (Tổng SLA: 4.0 ngày)" processRef="Proc_Portal" />
+    <bpmn:participant id="Part_Tax" name="Cơ quan Thuế Khu vực (Trục LGSP — Sub-SLA: 1.0 ngày)" processRef="Proc_Tax" />
+    <bpmn:messageFlow id="MF_Submit" name="Nộp hồ sơ ĐKKD" sourceRef="Task_HKD_Submit" targetRef="Evt_Portal_Start" />
+    <bpmn:messageFlow id="MF_Supp" name="Phiếu YC bổ sung" sourceRef="Call_Supp" targetRef="Evt_HKD_Supp" />
+    <bpmn:messageFlow id="MF_ToTax" name="Gửi gói HS (LGSP)" sourceRef="Task_SendLGSP" targetRef="Evt_Tax_Start" />
+    <bpmn:messageFlow id="MF_FromTax" name="Trả MST &amp; KQ Thuế" sourceRef="Evt_Tax_End" targetRef="Evt_RecvTax" />
+    <bpmn:messageFlow id="MF_Result" name="GCN ĐKKD số + MST" sourceRef="Task_ReturnKQ" targetRef="Evt_HKD_Recv" />
+  </bpmn:collaboration>
+
+  <bpmn:process id="Proc_HKD" isExecutable="false">
+    <bpmn:startEvent id="Evt_HKD_Start" name="Nhu cầu ĐKKD"><bpmn:outgoing>SF_HKD_1</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:userTask id="Task_HKD_Submit" name="Nộp hồ sơ trực tuyến qua Cổng DVC (VNeID)"><bpmn:incoming>SF_HKD_1</bpmn:incoming></bpmn:userTask>
+    <bpmn:intermediateCatchEvent id="Evt_HKD_Supp" name="Nhận YC bổ sung (nếu thiếu)"><bpmn:messageEventDefinition id="MED_HKD_Supp" /></bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="Evt_HKD_Recv" name="Nhận GCN ĐKKD số &amp; MST"><bpmn:outgoing>SF_HKD_2</bpmn:outgoing><bpmn:messageEventDefinition id="MED_HKD_Recv" /></bpmn:intermediateCatchEvent>
+    <bpmn:endEvent id="Evt_HKD_End" name="Hoàn tất ĐKKD"><bpmn:incoming>SF_HKD_2</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="SF_HKD_1" sourceRef="Evt_HKD_Start" targetRef="Task_HKD_Submit" />
+    <bpmn:sequenceFlow id="SF_HKD_2" sourceRef="Evt_HKD_Recv" targetRef="Evt_HKD_End" />
+  </bpmn:process>
+
+  <bpmn:process id="Proc_Portal" isExecutable="true">
+    <bpmn:laneSet id="LS_Portal">
+      <bpmn:lane id="Lane_MotCua" name="Bộ phận Một cửa [0.5d + 0.5d]">
+        <bpmn:flowNodeRef>Evt_Portal_Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Receive</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Valid</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Call_Supp</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Evt_End_Supp</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_InitWF</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ReturnKQ</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Evt_Portal_End</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_KinhTe" name="Tài chính – Kinh tế [1.5d]">
+        <bpmn:flowNodeRef>GW_Fork</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_KT</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Join</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SendLGSP</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Evt_Err_LGSP</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Evt_RecvTax</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_DiaChinh" name="Địa chính – Chuyên ngành [1.5d]">
+        <bpmn:flowNodeRef>Task_DC</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_LanhDao" name="Lãnh đạo UBND &amp; Văn thư [0.5d]">
+        <bpmn:flowNodeRef>Task_Sign</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+
+    <bpmn:startEvent id="Evt_Portal_Start" name="Nhận hồ sơ từ HKD"><bpmn:outgoing>SF_1</bpmn:outgoing><bpmn:messageEventDefinition id="MED_P_Start" /></bpmn:startEvent>
+    <bpmn:userTask id="Task_Receive" name="1. Tiếp nhận, kiểm tra thành phần &amp; cấp phiếu hẹn [0.5d]"><bpmn:incoming>SF_1</bpmn:incoming><bpmn:outgoing>SF_2</bpmn:outgoing></bpmn:userTask>
+    <bpmn:exclusiveGateway id="GW_Valid" name="Hồ sơ hợp lệ?"><bpmn:incoming>SF_2</bpmn:incoming><bpmn:outgoing>SF_3_No</bpmn:outgoing><bpmn:outgoing>SF_3_Yes</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:callActivity id="Call_Supp" name="Gọi QT Ngoại lệ: YC bổ sung (Pause SLA)" calledElement="Proc_Exceptions"><bpmn:incoming>SF_3_No</bpmn:incoming><bpmn:outgoing>SF_4_No</bpmn:outgoing></bpmn:callActivity>
+    <bpmn:endEvent id="Evt_End_Supp" name="→ BPMN 02"><bpmn:incoming>SF_4_No</bpmn:incoming></bpmn:endEvent>
+    <bpmn:serviceTask id="Task_InitWF" name="2. Khởi tạo Workflow &amp; đồng hồ Sub-SLA (Zeebe)">
+      <bpmn:incoming>SF_3_Yes</bpmn:incoming><bpmn:outgoing>SF_4_Yes</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_Audit"><bpmn:targetRef>DS_Audit</bpmn:targetRef></bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:parallelGateway id="GW_Fork" name="Phân luồng song song"><bpmn:incoming>SF_4_Yes</bpmn:incoming><bpmn:outgoing>SF_5a</bpmn:outgoing><bpmn:outgoing>SF_5b</bpmn:outgoing></bpmn:parallelGateway>
+    <bpmn:userTask id="Task_KT" name="3a. Thẩm định ĐKKD, ngành nghề &amp; chủ hộ [1.5d]"><bpmn:incoming>SF_5a</bpmn:incoming><bpmn:outgoing>SF_6a</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="Task_DC" name="3b. Thẩm định địa điểm &amp; ĐK chuyên ngành [1.5d]"><bpmn:incoming>SF_5b</bpmn:incoming><bpmn:outgoing>SF_6b</bpmn:outgoing></bpmn:userTask>
+    <bpmn:parallelGateway id="GW_Join" name="Hội tụ kết quả thẩm định"><bpmn:incoming>SF_6a</bpmn:incoming><bpmn:incoming>SF_6b</bpmn:incoming><bpmn:outgoing>SF_7</bpmn:outgoing></bpmn:parallelGateway>
+    <bpmn:serviceTask id="Task_SendLGSP" name="4. Đóng gói &amp; gửi liên thông Thuế qua LGSP"><bpmn:incoming>SF_7</bpmn:incoming><bpmn:outgoing>SF_8</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:boundaryEvent id="Evt_Err_LGSP" name="Lỗi LGSP → BPMN 02" attachedToRef="Task_SendLGSP"><bpmn:errorEventDefinition id="EED_LGSP" /></bpmn:boundaryEvent>
+    <bpmn:intermediateCatchEvent id="Evt_RecvTax" name="5. Nhận MST &amp; KQ phản hồi Thuế"><bpmn:incoming>SF_8</bpmn:incoming><bpmn:outgoing>SF_9</bpmn:outgoing><bpmn:messageEventDefinition id="MED_RecvTax" /></bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="Task_Sign" name="6. Phê duyệt hồ sơ &amp; Ký số kết quả (CA) [0.5d]"><bpmn:incoming>SF_9</bpmn:incoming><bpmn:outgoing>SF_10</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="Task_ReturnKQ" name="7. Đóng dấu số HSM, phát hành GCN &amp; trả KQ [0.5d]"><bpmn:incoming>SF_10</bpmn:incoming><bpmn:outgoing>SF_11</bpmn:outgoing></bpmn:userTask>
+    <bpmn:endEvent id="Evt_Portal_End" name="Đóng hồ sơ &amp; dừng SLA"><bpmn:incoming>SF_11</bpmn:incoming></bpmn:endEvent>
+    <bpmn:dataStoreReference id="DS_Audit" name="Kho Nhật ký Bất biến (Audit Log — Hash Chain)" />
+
+    <bpmn:sequenceFlow id="SF_1" sourceRef="Evt_Portal_Start" targetRef="Task_Receive" />
+    <bpmn:sequenceFlow id="SF_2" sourceRef="Task_Receive" targetRef="GW_Valid" />
+    <bpmn:sequenceFlow id="SF_3_No" name="Thiếu / Sai" sourceRef="GW_Valid" targetRef="Call_Supp" />
+    <bpmn:sequenceFlow id="SF_4_No" sourceRef="Call_Supp" targetRef="Evt_End_Supp" />
+    <bpmn:sequenceFlow id="SF_3_Yes" name="Hợp lệ" sourceRef="GW_Valid" targetRef="Task_InitWF" />
+    <bpmn:sequenceFlow id="SF_4_Yes" sourceRef="Task_InitWF" targetRef="GW_Fork" />
+    <bpmn:sequenceFlow id="SF_5a" sourceRef="GW_Fork" targetRef="Task_KT" />
+    <bpmn:sequenceFlow id="SF_5b" sourceRef="GW_Fork" targetRef="Task_DC" />
+    <bpmn:sequenceFlow id="SF_6a" sourceRef="Task_KT" targetRef="GW_Join" />
+    <bpmn:sequenceFlow id="SF_6b" sourceRef="Task_DC" targetRef="GW_Join" />
+    <bpmn:sequenceFlow id="SF_7" sourceRef="GW_Join" targetRef="Task_SendLGSP" />
+    <bpmn:sequenceFlow id="SF_8" sourceRef="Task_SendLGSP" targetRef="Evt_RecvTax" />
+    <bpmn:sequenceFlow id="SF_9" sourceRef="Evt_RecvTax" targetRef="Task_Sign" />
+    <bpmn:sequenceFlow id="SF_10" sourceRef="Task_Sign" targetRef="Task_ReturnKQ" />
+    <bpmn:sequenceFlow id="SF_11" sourceRef="Task_ReturnKQ" targetRef="Evt_Portal_End" />
+  </bpmn:process>
+
+  <bpmn:process id="Proc_Tax" isExecutable="false">
+    <bpmn:startEvent id="Evt_Tax_Start" name="Nhận gói hồ sơ từ LGSP"><bpmn:outgoing>SF_T1</bpmn:outgoing><bpmn:messageEventDefinition id="MED_TStart" /></bpmn:startEvent>
+    <bpmn:serviceTask id="Task_Tax_Issue" name="Kiểm tra nghĩa vụ &amp; Cấp Mã số thuế HKD [1.0d]"><bpmn:incoming>SF_T1</bpmn:incoming><bpmn:outgoing>SF_T2</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:endEvent id="Evt_Tax_End" name="Phản hồi MST qua LGSP"><bpmn:incoming>SF_T2</bpmn:incoming><bpmn:messageEventDefinition id="MED_TEnd" /></bpmn:endEvent>
+    <bpmn:sequenceFlow id="SF_T1" sourceRef="Evt_Tax_Start" targetRef="Task_Tax_Issue" />
+    <bpmn:sequenceFlow id="SF_T2" sourceRef="Task_Tax_Issue" targetRef="Evt_Tax_End" />
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="Diagram_BPMN_01">
+    <bpmndi:BPMNPlane id="Plane_BPMN_01" bpmnElement="Collab_Main">
+      <bpmndi:BPMNShape id="S_Part_HKD" bpmnElement="Part_HKD" isHorizontal="true"><dc:Bounds x="24" y="86" width="2012" height="130" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Part_Portal" bpmnElement="Part_Portal" isHorizontal="true"><dc:Bounds x="24" y="248" width="2012" height="650" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Lane_MotCua" bpmnElement="Lane_MotCua" isHorizontal="true"><dc:Bounds x="62" y="248" width="1974" height="190" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Lane_KinhTe" bpmnElement="Lane_KinhTe" isHorizontal="true"><dc:Bounds x="62" y="438" width="1974" height="160" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Lane_DiaChinh" bpmnElement="Lane_DiaChinh" isHorizontal="true"><dc:Bounds x="62" y="598" width="1974" height="150" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Lane_LanhDao" bpmnElement="Lane_LanhDao" isHorizontal="true"><dc:Bounds x="62" y="748" width="1974" height="150" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Part_Tax" bpmnElement="Part_Tax" isHorizontal="true"><dc:Bounds x="24" y="932" width="2012" height="126" /></bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="S_Evt_HKD_Start" bpmnElement="Evt_HKD_Start"><dc:Bounds x="122" y="132" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_HKD_Submit" bpmnElement="Task_HKD_Submit"><dc:Bounds x="225" y="114" width="190" height="72" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Evt_HKD_Supp" bpmnElement="Evt_HKD_Supp"><dc:Bounds x="630" y="132" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Evt_HKD_Recv" bpmnElement="Evt_HKD_Recv"><dc:Bounds x="1814" y="132" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Evt_HKD_End" bpmnElement="Evt_HKD_End"><dc:Bounds x="1952" y="132" width="36" height="36" /></bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="S_Evt_Portal_Start" bpmnElement="Evt_Portal_Start"><dc:Bounds x="137" y="337" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_Receive" bpmnElement="Task_Receive"><dc:Bounds x="235" y="315" width="185" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_GW_Valid" bpmnElement="GW_Valid" isMarkerVisible="true"><dc:Bounds x="456" y="331" width="48" height="48" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Call_Supp" bpmnElement="Call_Supp"><dc:Bounds x="560" y="266" width="176" height="66" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Evt_End_Supp" bpmnElement="Evt_End_Supp"><dc:Bounds x="774" y="281" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_InitWF" bpmnElement="Task_InitWF"><dc:Bounds x="560" y="354" width="195" height="70" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_GW_Fork" bpmnElement="GW_Fork"><dc:Bounds x="791" y="496" width="48" height="48" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_KT" bpmnElement="Task_KT"><dc:Bounds x="895" y="480" width="190" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_DC" bpmnElement="Task_DC"><dc:Bounds x="895" y="636" width="190" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_GW_Join" bpmnElement="GW_Join"><dc:Bounds x="1121" y="496" width="48" height="48" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_SendLGSP" bpmnElement="Task_SendLGSP"><dc:Bounds x="1210" y="480" width="180" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Evt_Err_LGSP" bpmnElement="Evt_Err_LGSP"><dc:Bounds x="1341" y="546" width="28" height="28" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Evt_RecvTax" bpmnElement="Evt_RecvTax"><dc:Bounds x="1477" y="502" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_Sign" bpmnElement="Task_Sign"><dc:Bounds x="1535" y="785" width="165" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_ReturnKQ" bpmnElement="Task_ReturnKQ"><dc:Bounds x="1745" y="315" width="175" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Evt_Portal_End" bpmnElement="Evt_Portal_End"><dc:Bounds x="1962" y="337" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_DS_Audit" bpmnElement="DS_Audit"><dc:Bounds x="300" y="640" width="60" height="50" /></bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="S_Evt_Tax_Start" bpmnElement="Evt_Tax_Start"><dc:Bounds x="1222" y="977" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Task_Tax_Issue" bpmnElement="Task_Tax_Issue"><dc:Bounds x="1290" y="955" width="155" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Evt_Tax_End" bpmnElement="Evt_Tax_End"><dc:Bounds x="1477" y="977" width="36" height="36" /></bpmndi:BPMNShape>
+
+      <bpmndi:BPMNEdge id="E_SF_HKD_1" bpmnElement="SF_HKD_1"><di:waypoint x="158" y="150" /><di:waypoint x="225" y="150" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_HKD_2" bpmnElement="SF_HKD_2"><di:waypoint x="1850" y="150" /><di:waypoint x="1952" y="150" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_1" bpmnElement="SF_1"><di:waypoint x="173" y="355" /><di:waypoint x="235" y="355" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_2" bpmnElement="SF_2"><di:waypoint x="420" y="355" /><di:waypoint x="456" y="355" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_3_No" bpmnElement="SF_3_No"><di:waypoint x="480" y="331" /><di:waypoint x="480" y="299" /><di:waypoint x="560" y="299" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_4_No" bpmnElement="SF_4_No"><di:waypoint x="736" y="299" /><di:waypoint x="774" y="299" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_3_Yes" bpmnElement="SF_3_Yes"><di:waypoint x="504" y="355" /><di:waypoint x="532" y="355" /><di:waypoint x="532" y="389" /><di:waypoint x="560" y="389" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_4_Yes" bpmnElement="SF_4_Yes"><di:waypoint x="755" y="389" /><di:waypoint x="815" y="389" /><di:waypoint x="815" y="496" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_5a" bpmnElement="SF_5a"><di:waypoint x="839" y="520" /><di:waypoint x="895" y="520" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_5b" bpmnElement="SF_5b"><di:waypoint x="815" y="544" /><di:waypoint x="815" y="676" /><di:waypoint x="895" y="676" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_6a" bpmnElement="SF_6a"><di:waypoint x="1085" y="520" /><di:waypoint x="1121" y="520" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_6b" bpmnElement="SF_6b"><di:waypoint x="1085" y="676" /><di:waypoint x="1145" y="676" /><di:waypoint x="1145" y="544" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_7" bpmnElement="SF_7"><di:waypoint x="1169" y="520" /><di:waypoint x="1210" y="520" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_8" bpmnElement="SF_8"><di:waypoint x="1390" y="520" /><di:waypoint x="1477" y="520" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_9" bpmnElement="SF_9"><di:waypoint x="1513" y="520" /><di:waypoint x="1617" y="520" /><di:waypoint x="1617" y="785" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_10" bpmnElement="SF_10"><di:waypoint x="1700" y="825" /><di:waypoint x="1722" y="825" /><di:waypoint x="1722" y="355" /><di:waypoint x="1745" y="355" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_11" bpmnElement="SF_11"><di:waypoint x="1920" y="355" /><di:waypoint x="1962" y="355" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_T1" bpmnElement="SF_T1"><di:waypoint x="1258" y="995" /><di:waypoint x="1290" y="995" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_T2" bpmnElement="SF_T2"><di:waypoint x="1445" y="995" /><di:waypoint x="1477" y="995" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_MF_Submit" bpmnElement="MF_Submit"><di:waypoint x="320" y="186" /><di:waypoint x="320" y="224" /><di:waypoint x="155" y="224" /><di:waypoint x="155" y="337" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_MF_Supp" bpmnElement="MF_Supp"><di:waypoint x="648" y="266" /><di:waypoint x="648" y="168" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_MF_ToTax" bpmnElement="MF_ToTax"><di:waypoint x="1240" y="560" /><di:waypoint x="1240" y="977" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_MF_FromTax" bpmnElement="MF_FromTax"><di:waypoint x="1495" y="977" /><di:waypoint x="1495" y="538" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_MF_Result" bpmnElement="MF_Result"><di:waypoint x="1832" y="315" /><di:waypoint x="1832" y="168" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_DOA_Audit" bpmnElement="DOA_Audit"><di:waypoint x="657" y="424" /><di:waypoint x="657" y="665" /><di:waypoint x="360" y="665" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

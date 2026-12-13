@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Defs_BPMN_02_NgoaiLe"
+  targetNamespace="http://hust.edu.vn/it4350/cong-mot-cua-bien-the-b">
+
+  <bpmn:collaboration id="Collab_Exceptions">
+    <bpmn:participant id="P_HKD" name="Hộ kinh doanh (Công dân)" processRef="Proc_HKD_Exc" />
+    <bpmn:participant id="P_Exc" name="Cổng Một cửa Liên thông — Xử lý Ngoại lệ (Biến thể B)" processRef="Proc_Exceptions" />
+    <bpmn:participant id="P_Ext" name="Trục LGSP / Cơ quan Thuế &amp; Đội Vận hành IT" processRef="Proc_Ext" />
+    <bpmn:messageFlow id="MF_YCBS" name="Gửi Phiếu YC bổ sung" sourceRef="T_PauseSLA" targetRef="E_HKD_RecvYC" />
+    <bpmn:messageFlow id="MF_NopBS" name="Nộp hồ sơ bổ sung" sourceRef="E_HKD_SendBS" targetRef="E_Catch_BS" />
+    <bpmn:messageFlow id="MF_Reject" name="TB Từ chối (quá hạn)" sourceRef="T_Reject" targetRef="E_HKD_Reject" />
+    <bpmn:messageFlow id="MF_LGSP_Call" name="Gọi API LGSP" sourceRef="T_CallLGSP" targetRef="T_Ext_LGSP" />
+    <bpmn:messageFlow id="MF_LGSP_Retry" name="Gửi lại (Retry)" sourceRef="T_OutboxRetry" targetRef="T_Ext_Retry" />
+    <bpmn:messageFlow id="MF_DLQ_Ticket" name="Cảnh báo Ticket DLQ" sourceRef="T_DLQ" targetRef="T_Ext_Ops" />
+  </bpmn:collaboration>
+
+  <bpmn:process id="Proc_HKD_Exc" isExecutable="false">
+    <bpmn:startEvent id="E_HKD_RecvYC" name="Nhận Phiếu YC bổ sung hồ sơ"><bpmn:outgoing>SF_H1</bpmn:outgoing><bpmn:messageEventDefinition id="MED_H1" /></bpmn:startEvent>
+    <bpmn:userTask id="T_HKD_Prep" name="Chuẩn bị &amp; nộp hồ sơ bổ sung qua Cổng DVC"><bpmn:incoming>SF_H1</bpmn:incoming><bpmn:outgoing>SF_H2</bpmn:outgoing></bpmn:userTask>
+    <bpmn:endEvent id="E_HKD_SendBS" name="Gửi hồ sơ bổ sung"><bpmn:incoming>SF_H2</bpmn:incoming><bpmn:messageEventDefinition id="MED_H2" /></bpmn:endEvent>
+    <bpmn:endEvent id="E_HKD_Reject" name="Nhận TB từ chối (nếu quá 15 ngày)"><bpmn:messageEventDefinition id="MED_H3" /></bpmn:endEvent>
+    <bpmn:sequenceFlow id="SF_H1" sourceRef="E_HKD_RecvYC" targetRef="T_HKD_Prep" />
+    <bpmn:sequenceFlow id="SF_H2" sourceRef="T_HKD_Prep" targetRef="E_HKD_SendBS" />
+  </bpmn:process>
+
+  <bpmn:process id="Proc_Exceptions" isExecutable="true">
+    <bpmn:laneSet id="LS_Exc">
+      <bpmn:lane id="L_BoSung" name="Ngoại lệ 1: Bổ sung Hồ sơ (Pause/Resume SLA)">
+        <bpmn:flowNodeRef>E_Start_BS</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_LapYCBS</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_PauseSLA</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_WaitHKD</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E_Catch_BS</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_ResumeSLA</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E_End_Resume</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E_Timer_15d</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_Reject</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E_End_Reject</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_SubSLA" name="Ngoại lệ 2: Cảnh báo (80%) &amp; Leo thang Sub-SLA (100%)">
+        <bpmn:flowNodeRef>T_ActiveTask</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E_Timer_80</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E_Timer_100</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_Warn80</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_LogWarn</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E_End_Warn</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_Escalate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_LeaderReview</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Leader</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_Reassign</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E_End_Reassign</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_ExtendSLA</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E_End_Extend</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_LGSP" name="Ngoại lệ 3: Gián đoạn LGSP (Outbox, Retry &amp; DLQ)">
+        <bpmn:flowNodeRef>T_CallLGSP</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E_Err_Timeout</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_OutboxRetry</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_RetryOK</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_ResumeLGSP</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E_End_LGSP_OK</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_DLQ</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_ReplayDLQ</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E_End_Replay</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+
+    <!-- Lane 1: Bo sung -->
+    <bpmn:startEvent id="E_Start_BS" name="Phát hiện hồ sơ thiếu / sai lệch"><bpmn:outgoing>SF_BS1</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:userTask id="T_LapYCBS" name="1. Lập Phiếu YC bổ sung"><bpmn:incoming>SF_BS1</bpmn:incoming><bpmn:outgoing>SF_BS2</bpmn:outgoing></bpmn:userTask>
+    <bpmn:serviceTask id="T_PauseSLA" name="2. Tạm dừng Sub-SLA (Pause) &amp; gửi TB HKD"><bpmn:incoming>SF_BS2</bpmn:incoming><bpmn:outgoing>SF_BS3</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:eventBasedGateway id="GW_WaitHKD" name="Chờ phản hồi từ HKD"><bpmn:incoming>SF_BS3</bpmn:incoming><bpmn:outgoing>SF_BS4a</bpmn:outgoing><bpmn:outgoing>SF_BS4b</bpmn:outgoing></bpmn:eventBasedGateway>
+    <bpmn:intermediateCatchEvent id="E_Catch_BS" name="Nhận hồ sơ bổ sung hợp lệ"><bpmn:incoming>SF_BS4a</bpmn:incoming><bpmn:outgoing>SF_BS5a</bpmn:outgoing><bpmn:messageEventDefinition id="MED_BS" /></bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="T_ResumeSLA" name="3a. Tiếp tục Sub-SLA (Resume) &amp; lưu phiên bản mới">
+      <bpmn:incoming>SF_BS5a</bpmn:incoming><bpmn:outgoing>SF_BS6a</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_BS"><bpmn:targetRef>DS_Audit_Exc</bpmn:targetRef></bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="E_End_Resume" name="Quay lại luồng thẩm định"><bpmn:incoming>SF_BS6a</bpmn:incoming></bpmn:endEvent>
+    <bpmn:intermediateCatchEvent id="E_Timer_15d" name="Quá hạn bổ sung (15 ngày làm việc)"><bpmn:incoming>SF_BS4b</bpmn:incoming><bpmn:outgoing>SF_BS5b</bpmn:outgoing><bpmn:timerEventDefinition id="TED_15d" /></bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="T_Reject" name="3b. Lập TB Từ chối, đóng HS &amp; gửi TB HKD"><bpmn:incoming>SF_BS5b</bpmn:incoming><bpmn:outgoing>SF_BS6b</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:endEvent id="E_End_Reject" name="Đóng hồ sơ (Từ chối)"><bpmn:incoming>SF_BS6b</bpmn:incoming></bpmn:endEvent>
+
+    <!-- Lane 2: Sub-SLA -->
+    <bpmn:userTask id="T_ActiveTask" name="Đang xử lý tác vụ bộ phận [SLA Engine giám sát liên tục]" />
+    <bpmn:boundaryEvent id="E_Timer_80" name="80% Sub-SLA" cancelActivity="false" attachedToRef="T_ActiveTask"><bpmn:outgoing>SF_S1a</bpmn:outgoing><bpmn:timerEventDefinition id="TED_80" /></bpmn:boundaryEvent>
+    <bpmn:boundaryEvent id="E_Timer_100" name="100% Quá hạn Sub-SLA" cancelActivity="true" attachedToRef="T_ActiveTask"><bpmn:outgoing>SF_S1b</bpmn:outgoing><bpmn:timerEventDefinition id="TED_100" /></bpmn:boundaryEvent>
+    <bpmn:serviceTask id="T_Warn80" name="A1. Gửi cảnh báo sớm (Zalo/Email/Dashboard)"><bpmn:incoming>SF_S1a</bpmn:incoming><bpmn:outgoing>SF_S2a</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:serviceTask id="T_LogWarn" name="A2. Ghi nhận mốc cảnh báo vào Nhật ký Bất biến"><bpmn:incoming>SF_S2a</bpmn:incoming><bpmn:outgoing>SF_S3a</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:endEvent id="E_End_Warn" name="Tiếp tục xử lý tác vụ"><bpmn:incoming>SF_S3a</bpmn:incoming></bpmn:endEvent>
+    <bpmn:serviceTask id="T_Escalate" name="B1. Đánh dấu Quá hạn &amp; Leo thang Dashboard UBND"><bpmn:incoming>SF_S1b</bpmn:incoming><bpmn:outgoing>SF_S2b</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:userTask id="T_LeaderReview" name="B2. Lãnh đạo UBND kiểm tra nguyên nhân &amp; điều phối"><bpmn:incoming>SF_S2b</bpmn:incoming><bpmn:outgoing>SF_S3b</bpmn:outgoing></bpmn:userTask>
+    <bpmn:exclusiveGateway id="GW_Leader" name="Hướng điều phối?"><bpmn:incoming>SF_S3b</bpmn:incoming><bpmn:outgoing>SF_S4a</bpmn:outgoing><bpmn:outgoing>SF_S4b</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="T_Reassign" name="B3a. Tái phân công cán bộ khác &amp; ghi Audit Log">
+      <bpmn:incoming>SF_S4a</bpmn:incoming><bpmn:outgoing>SF_S5a</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_SLA"><bpmn:targetRef>DS_Audit_Exc</bpmn:targetRef></bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="E_End_Reassign" name="Đã điều chuyển"><bpmn:incoming>SF_S5a</bpmn:incoming></bpmn:endEvent>
+    <bpmn:serviceTask id="T_ExtendSLA" name="B3b. Gia hạn Sub-SLA có lý do &amp; thông báo HKD"><bpmn:incoming>SF_S4b</bpmn:incoming><bpmn:outgoing>SF_S5b</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:endEvent id="E_End_Extend" name="Đã gia hạn"><bpmn:incoming>SF_S5b</bpmn:incoming></bpmn:endEvent>
+
+    <!-- Lane 3: LGSP -->
+    <bpmn:serviceTask id="T_CallLGSP" name="Gửi bản tin liên thông Thuế qua Trục LGSP" />
+    <bpmn:boundaryEvent id="E_Err_Timeout" name="Lỗi Timeout / LGSP 5xx" attachedToRef="T_CallLGSP"><bpmn:outgoing>SF_L1</bpmn:outgoing><bpmn:errorEventDefinition id="EED_L1" /></bpmn:boundaryEvent>
+    <bpmn:serviceTask id="T_OutboxRetry" name="C1. Lưu Outbox, Tạm dừng SLA liên thông &amp; Retry"><bpmn:incoming>SF_L1</bpmn:incoming><bpmn:outgoing>SF_L2</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="GW_RetryOK" name="Retry thành công?"><bpmn:incoming>SF_L2</bpmn:incoming><bpmn:outgoing>SF_L3a</bpmn:outgoing><bpmn:outgoing>SF_L3b</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="T_ResumeLGSP" name="C2a. Khôi phục SLA liên thông &amp; đồng bộ mã GD"><bpmn:incoming>SF_L3a</bpmn:incoming><bpmn:outgoing>SF_L4a</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:endEvent id="E_End_LGSP_OK" name="Tiếp tục nhận MST"><bpmn:incoming>SF_L4a</bpmn:incoming></bpmn:endEvent>
+    <bpmn:serviceTask id="T_DLQ" name="C2b. Đẩy vào Dead-Letter Queue (DLQ) &amp; mở Ticket IT"><bpmn:incoming>SF_L3b</bpmn:incoming><bpmn:outgoing>SF_L4b</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:userTask id="T_ReplayDLQ" name="C3. Kiểm tra đối soát LGSP &amp; chạy lại (Replay DLQ)">
+      <bpmn:incoming>SF_L4b</bpmn:incoming><bpmn:outgoing>SF_L5b</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_LGSP"><bpmn:targetRef>DS_Audit_Exc</bpmn:targetRef></bpmn:dataOutputAssociation>
+    </bpmn:userTask>
+    <bpmn:endEvent id="E_End_Replay" name="Khôi phục giao dịch"><bpmn:incoming>SF_L5b</bpmn:incoming></bpmn:endEvent>
+
+    <bpmn:dataStoreReference id="DS_Audit_Exc" name="Kho Nhật ký Bất biến (Audit Log — Hash Chain / MinIO WORM)" />
+
+    <bpmn:sequenceFlow id="SF_BS1" sourceRef="E_Start_BS" targetRef="T_LapYCBS" />
+    <bpmn:sequenceFlow id="SF_BS2" sourceRef="T_LapYCBS" targetRef="T_PauseSLA" />
+    <bpmn:sequenceFlow id="SF_BS3" sourceRef="T_PauseSLA" targetRef="GW_WaitHKD" />
+    <bpmn:sequenceFlow id="SF_BS4a" name="HKD nộp kịp hạn" sourceRef="GW_WaitHKD" targetRef="E_Catch_BS" />
+    <bpmn:sequenceFlow id="SF_BS5a" sourceRef="E_Catch_BS" targetRef="T_ResumeSLA" />
+    <bpmn:sequenceFlow id="SF_BS6a" sourceRef="T_ResumeSLA" targetRef="E_End_Resume" />
+    <bpmn:sequenceFlow id="SF_BS4b" name="Quá 15 ngày" sourceRef="GW_WaitHKD" targetRef="E_Timer_15d" />
+    <bpmn:sequenceFlow id="SF_BS5b" sourceRef="E_Timer_15d" targetRef="T_Reject" />
+    <bpmn:sequenceFlow id="SF_BS6b" sourceRef="T_Reject" targetRef="E_End_Reject" />
+    <bpmn:sequenceFlow id="SF_S1a" sourceRef="E_Timer_80" targetRef="T_Warn80" />
+    <bpmn:sequenceFlow id="SF_S2a" sourceRef="T_Warn80" targetRef="T_LogWarn" />
+    <bpmn:sequenceFlow id="SF_S3a" sourceRef="T_LogWarn" targetRef="E_End_Warn" />
+    <bpmn:sequenceFlow id="SF_S1b" sourceRef="E_Timer_100" targetRef="T_Escalate" />
+    <bpmn:sequenceFlow id="SF_S2b" sourceRef="T_Escalate" targetRef="T_LeaderReview" />
+    <bpmn:sequenceFlow id="SF_S3b" sourceRef="T_LeaderReview" targetRef="GW_Leader" />
+    <bpmn:sequenceFlow id="SF_S4a" name="Điều chuyển" sourceRef="GW_Leader" targetRef="T_Reassign" />
+    <bpmn:sequenceFlow id="SF_S5a" sourceRef="T_Reassign" targetRef="E_End_Reassign" />
+    <bpmn:sequenceFlow id="SF_S4b" name="Gia hạn" sourceRef="GW_Leader" targetRef="T_ExtendSLA" />
+    <bpmn:sequenceFlow id="SF_S5b" sourceRef="T_ExtendSLA" targetRef="E_End_Extend" />
+    <bpmn:sequenceFlow id="SF_L1" sourceRef="E_Err_Timeout" targetRef="T_OutboxRetry" />
+    <bpmn:sequenceFlow id="SF_L2" sourceRef="T_OutboxRetry" targetRef="GW_RetryOK" />
+    <bpmn:sequenceFlow id="SF_L3a" name="Thành công" sourceRef="GW_RetryOK" targetRef="T_ResumeLGSP" />
+    <bpmn:sequenceFlow id="SF_L4a" sourceRef="T_ResumeLGSP" targetRef="E_End_LGSP_OK" />
+    <bpmn:sequenceFlow id="SF_L3b" name="Vượt 5 lần" sourceRef="GW_RetryOK" targetRef="T_DLQ" />
+    <bpmn:sequenceFlow id="SF_L4b" sourceRef="T_DLQ" targetRef="T_ReplayDLQ" />
+    <bpmn:sequenceFlow id="SF_L5b" sourceRef="T_ReplayDLQ" targetRef="E_End_Replay" />
+  </bpmn:process>
+
+  <bpmn:process id="Proc_Ext" isExecutable="false">
+    <bpmn:serviceTask id="T_Ext_LGSP" name="Trục LGSP / Cơ quan Thuế (Gián đoạn / Timeout)" />
+    <bpmn:serviceTask id="T_Ext_Retry" name="Tiếp nhận bản tin Retry (Idempotency Key)" />
+    <bpmn:userTask id="T_Ext_Ops" name="Đội Vận hành IT (SOC/NOC) — Nhận cảnh báo DLQ" />
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="Diagram_BPMN_02">
+    <bpmndi:BPMNPlane id="Plane_BPMN_02" bpmnElement="Collab_Exceptions">
+      <bpmndi:BPMNShape id="S_P_HKD" bpmnElement="P_HKD" isHorizontal="true"><dc:Bounds x="24" y="86" width="1872" height="118" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_P_Exc" bpmnElement="P_Exc" isHorizontal="true"><dc:Bounds x="24" y="236" width="1872" height="724" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_L_BoSung" bpmnElement="L_BoSung" isHorizontal="true"><dc:Bounds x="62" y="236" width="1834" height="240" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_L_SubSLA" bpmnElement="L_SubSLA" isHorizontal="true"><dc:Bounds x="62" y="476" width="1834" height="250" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_L_LGSP" bpmnElement="L_LGSP" isHorizontal="true"><dc:Bounds x="62" y="726" width="1834" height="234" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_P_Ext" bpmnElement="P_Ext" isHorizontal="true"><dc:Bounds x="24" y="992" width="1872" height="120" /></bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="S_E_HKD_RecvYC" bpmnElement="E_HKD_RecvYC"><dc:Bounds x="547" y="127" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T_HKD_Prep" bpmnElement="T_HKD_Prep"><dc:Bounds x="645" y="110" width="200" height="70" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_E_HKD_SendBS" bpmnElement="E_HKD_SendBS"><dc:Bounds x="902" y="127" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_E_HKD_Reject" bpmnElement="E_HKD_Reject"><dc:Bounds x="1522" y="127" width="36" height="36" /></bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="S_E_Start_BS" bpmnElement="E_Start_BS"><dc:Bounds x="147" y="342" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T_LapYCBS" bpmnElement="T_LapYCBS"><dc:Bounds x="245" y="322" width="185" height="76" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T_PauseSLA" bpmnElement="T_PauseSLA"><dc:Bounds x="475" y="322" width="185" height="76" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_GW_WaitHKD" bpmnElement="GW_WaitHKD"><dc:Bounds x="716" y="336" width="48" height="48" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_E_Catch_BS" bpmnElement="E_Catch_BS"><dc:Bounds x="902" y="282" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T_ResumeSLA" bpmnElement="T_ResumeSLA"><dc:Bounds x="1060" y="265" width="220" height="70" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_E_End_Resume" bpmnElement="E_End_Resume"><dc:Bounds x="1357" y="282" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_E_Timer_15d" bpmnElement="E_Timer_15d"><dc:Bounds x="902" y="402" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T_Reject" bpmnElement="T_Reject"><dc:Bounds x="1060" y="384" width="220" height="70" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_E_End_Reject" bpmnElement="E_End_Reject"><dc:Bounds x="1357" y="401" width="36" height="36" /></bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="S_T_ActiveTask" bpmnElement="T_ActiveTask"><dc:Bounds x="170" y="566" width="215" height="78" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_E_Timer_80" bpmnElement="E_Timer_80"><dc:Bounds x="329" y="550" width="32" height="32" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_E_Timer_100" bpmnElement="E_Timer_100"><dc:Bounds x="329" y="628" width="32" height="32" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T_Warn80" bpmnElement="T_Warn80"><dc:Bounds x="475" y="514" width="225" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T_LogWarn" bpmnElement="T_LogWarn"><dc:Bounds x="775" y="514" width="210" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_E_End_Warn" bpmnElement="E_End_Warn"><dc:Bounds x="1047" y="530" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T_Escalate" bpmnElement="T_Escalate"><dc:Bounds x="475" y="628" width="225" height="70" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T_LeaderReview" bpmnElement="T_LeaderReview"><dc:Bounds x="775" y="628" width="210" height="70" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_GW_Leader" bpmnElement="GW_Leader" isMarkerVisible="true"><dc:Bounds x="1041" y="639" width="48" height="48" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T_Reassign" bpmnElement="T_Reassign"><dc:Bounds x="1185" y="594" width="220" height="62" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_E_End_Reassign" bpmnElement="E_End_Reassign"><dc:Bounds x="1457" y="607" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T_ExtendSLA" bpmnElement="T_ExtendSLA"><dc:Bounds x="1185" y="668" width="220" height="62" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_E_End_Extend" bpmnElement="E_End_Extend"><dc:Bounds x="1457" y="681" width="36" height="36" /></bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="S_T_CallLGSP" bpmnElement="T_CallLGSP"><dc:Bounds x="170" y="796" width="215" height="76" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_E_Err_Timeout" bpmnElement="E_Err_Timeout"><dc:Bounds x="329" y="856" width="32" height="32" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T_OutboxRetry" bpmnElement="T_OutboxRetry"><dc:Bounds x="475" y="836" width="225" height="76" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_GW_RetryOK" bpmnElement="GW_RetryOK" isMarkerVisible="true"><dc:Bounds x="761" y="850" width="48" height="48" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T_ResumeLGSP" bpmnElement="T_ResumeLGSP"><dc:Bounds x="905" y="772" width="220" height="66" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_E_End_LGSP_OK" bpmnElement="E_End_LGSP_OK"><dc:Bounds x="1177" y="787" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T_DLQ" bpmnElement="T_DLQ"><dc:Bounds x="905" y="868" width="220" height="72" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T_ReplayDLQ" bpmnElement="T_ReplayDLQ"><dc:Bounds x="1195" y="868" width="210" height="72" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_E_End_Replay" bpmnElement="E_End_Replay"><dc:Bounds x="1457" y="886" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_DS_Audit_Exc" bpmnElement="DS_Audit_Exc"><dc:Bounds x="1715" y="570" width="60" height="50" /></bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="S_T_Ext_LGSP" bpmnElement="T_Ext_LGSP"><dc:Bounds x="220" y="1018" width="200" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T_Ext_Retry" bpmnElement="T_Ext_Retry"><dc:Bounds x="515" y="1018" width="210" height="68" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_T_Ext_Ops" bpmnElement="T_Ext_Ops"><dc:Bounds x="935" y="1018" width="230" height="68" /></bpmndi:BPMNShape>
+
+      <bpmndi:BPMNEdge id="E_SF_H1" bpmnElement="SF_H1"><di:waypoint x="583" y="145" /><di:waypoint x="645" y="145" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_H2" bpmnElement="SF_H2"><di:waypoint x="845" y="145" /><di:waypoint x="902" y="145" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_BS1" bpmnElement="SF_BS1"><di:waypoint x="183" y="360" /><di:waypoint x="245" y="360" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_BS2" bpmnElement="SF_BS2"><di:waypoint x="430" y="360" /><di:waypoint x="475" y="360" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_BS3" bpmnElement="SF_BS3"><di:waypoint x="660" y="360" /><di:waypoint x="716" y="360" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_BS4a" bpmnElement="SF_BS4a"><di:waypoint x="740" y="336" /><di:waypoint x="740" y="300" /><di:waypoint x="902" y="300" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_BS5a" bpmnElement="SF_BS5a"><di:waypoint x="938" y="300" /><di:waypoint x="1060" y="300" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_BS6a" bpmnElement="SF_BS6a"><di:waypoint x="1280" y="300" /><di:waypoint x="1357" y="300" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_BS4b" bpmnElement="SF_BS4b"><di:waypoint x="740" y="384" /><di:waypoint x="740" y="420" /><di:waypoint x="902" y="420" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_BS5b" bpmnElement="SF_BS5b"><di:waypoint x="938" y="420" /><di:waypoint x="1060" y="420" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_BS6b" bpmnElement="SF_BS6b"><di:waypoint x="1280" y="419" /><di:waypoint x="1357" y="419" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_S1a" bpmnElement="SF_S1a"><di:waypoint x="361" y="566" /><di:waypoint x="415" y="566" /><di:waypoint x="415" y="548" /><di:waypoint x="475" y="548" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_S2a" bpmnElement="SF_S2a"><di:waypoint x="700" y="548" /><di:waypoint x="775" y="548" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_S3a" bpmnElement="SF_S3a"><di:waypoint x="985" y="548" /><di:waypoint x="1047" y="548" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_S1b" bpmnElement="SF_S1b"><di:waypoint x="361" y="644" /><di:waypoint x="415" y="644" /><di:waypoint x="415" y="663" /><di:waypoint x="475" y="663" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_S2b" bpmnElement="SF_S2b"><di:waypoint x="700" y="663" /><di:waypoint x="775" y="663" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_S3b" bpmnElement="SF_S3b"><di:waypoint x="985" y="663" /><di:waypoint x="1041" y="663" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_S4a" bpmnElement="SF_S4a"><di:waypoint x="1065" y="639" /><di:waypoint x="1065" y="625" /><di:waypoint x="1185" y="625" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_S5a" bpmnElement="SF_S5a"><di:waypoint x="1405" y="625" /><di:waypoint x="1457" y="625" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_S4b" bpmnElement="SF_S4b"><di:waypoint x="1065" y="687" /><di:waypoint x="1065" y="699" /><di:waypoint x="1185" y="699" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_S5b" bpmnElement="SF_S5b"><di:waypoint x="1405" y="699" /><di:waypoint x="1457" y="699" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_L1" bpmnElement="SF_L1"><di:waypoint x="361" y="872" /><di:waypoint x="475" y="872" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_L2" bpmnElement="SF_L2"><di:waypoint x="700" y="874" /><di:waypoint x="761" y="874" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_L3a" bpmnElement="SF_L3a"><di:waypoint x="785" y="850" /><di:waypoint x="785" y="805" /><di:waypoint x="905" y="805" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_L4a" bpmnElement="SF_L4a"><di:waypoint x="1125" y="805" /><di:waypoint x="1177" y="805" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_L3b" bpmnElement="SF_L3b"><di:waypoint x="809" y="874" /><di:waypoint x="848" y="874" /><di:waypoint x="848" y="904" /><di:waypoint x="905" y="904" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_L4b" bpmnElement="SF_L4b"><di:waypoint x="1125" y="904" /><di:waypoint x="1195" y="904" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_SF_L5b" bpmnElement="SF_L5b"><di:waypoint x="1405" y="904" /><di:waypoint x="1457" y="904" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_MF_YCBS" bpmnElement="MF_YCBS"><di:waypoint x="565" y="322" /><di:waypoint x="565" y="163" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_MF_NopBS" bpmnElement="MF_NopBS"><di:waypoint x="920" y="163" /><di:waypoint x="920" y="282" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_MF_Reject" bpmnElement="MF_Reject"><di:waypoint x="1280" y="442" /><di:waypoint x="1540" y="442" /><di:waypoint x="1540" y="163" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_MF_LGSP_Call" bpmnElement="MF_LGSP_Call"><di:waypoint x="275" y="872" /><di:waypoint x="275" y="1018" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_MF_LGSP_Retry" bpmnElement="MF_LGSP_Retry"><di:waypoint x="588" y="912" /><di:waypoint x="588" y="1018" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_MF_DLQ_Ticket" bpmnElement="MF_DLQ_Ticket"><di:waypoint x="1015" y="940" /><di:waypoint x="1015" y="1018" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_DOA_BS" bpmnElement="DOA_BS"><di:waypoint x="1170" y="265" /><di:waypoint x="1170" y="250" /><di:waypoint x="1655" y="250" /><di:waypoint x="1655" y="595" /><di:waypoint x="1715" y="595" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_DOA_SLA" bpmnElement="DOA_SLA"><di:waypoint x="1405" y="650" /><di:waypoint x="1655" y="650" /><di:waypoint x="1655" y="595" /><di:waypoint x="1715" y="595" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_DOA_LGSP" bpmnElement="DOA_LGSP"><di:waypoint x="1300" y="940" /><di:waypoint x="1300" y="952" /><di:waypoint x="1655" y="952" /><di:waypoint x="1655" y="595" /><di:waypoint x="1715" y="595" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
