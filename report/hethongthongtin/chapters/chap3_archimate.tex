@@ -1,0 +1,280 @@
+% ======================================================================
+% CHƯƠNG 3. MÔ HÌNH HÓA KIẾN TRÚC BẰNG ARCHIMATE
+% ======================================================================
+\chapter{Mô hình hóa kiến trúc bằng ArchiMate}
+
+\section{Phương pháp mô hình hóa và cấu trúc các View}
+
+Sử dụng ngôn ngữ mô hình hóa \textbf{ArchiMate} nhằm biểu diễn trực quan kiến trúc hệ thống Cổng Một cửa cấp xã/phường -- Biến thể B theo cách tiếp cận phân tầng.
+
+\begin{itemize}
+    \item \textbf{Phương pháp tiếp cận:} Ánh xạ trực tiếp từ các pha trong TOGAF ADM sang các View chuẩn của ArchiMate, đảm bảo tính nhất quán và khả năng truy vết xuyên tầng.
+    \item \textbf{Quy ước mô hình hóa:} Sử dụng các ký hiệu chuẩn theo từng tầng (Motivation, Business, Application, Technology, Implementation \& Migration) và các quan hệ liên kết (\textit{Realization, Serving, Flow, Assignment, Influence}).
+\end{itemize}
+
+Cấu trúc tổng thể các View kiến trúc được trình bày trong Chương này được tổng hợp ở Bảng~\ref{tab:archimate-views-overview}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|c|p{4.2cm}|p{3.0cm}|p{5.8cm}|}
+\hline
+\textbf{STT} & \textbf{Tên View} & \textbf{Tầng ArchiMate} & \textbf{Mục đích mô hình hóa} \\
+\hline
+1 & Motivation View & Motivation & Xác định Stakeholders, Drivers, Goals, Principles, Constraints và Requirements. \\
+\hline
+2 & Business Architecture View & Business & Mô hình hóa Actors, Roles, phân tách trách nhiệm, Business Services và quy trình Baseline/Target. \\
+\hline
+3 & Application \& Data View & Application & Biểu diễn các thành phần ứng dụng, dịch vụ ứng dụng, đối tượng dữ liệu và liên kết với tầng Nghiệp vụ. \\
+\hline
+4 & Technology Architecture View & Technology & Mô tả hạ tầng triển khai, phần mềm hệ thống, mạng truyền thông và ánh xạ ứng dụng lên hạ tầng. \\
+\hline
+5 & Implementation \& Migration View & Implementation & Biểu diễn các Plateau, Gap và Work Package theo lộ trình chuyển đổi. \\
+\hline
+\end{tabular}
+\caption{Tổng hợp cấu trúc các View ArchiMate trong báo cáo}
+\label{tab:archimate-views-overview}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{figures/chap3_layered_overview.png}
+    \caption{Tổng quan cấu trúc các tầng kiến trúc ArchiMate}
+    \label{fig:archimate-layered-overview}
+\end{figure}
+
+Hình~\ref{fig:archimate-layered-overview} minh họa ba yêu cầu xuyên tầng gồm điều phối liên thông, giám sát thời hạn từng bộ phận và lưu nhật ký bất biến. Hai nhánh thẩm định đăng ký kinh doanh và thẩm định địa điểm cùng sử dụng bộ điều phối quy trình. 
+
+\section{Motivation View}
+
+\textit{Motivation View} phản ánh các yếu tố thúc đẩy việc xây dựng kiến trúc Cổng Một cửa liên thông, làm cầu nối từ nhu cầu của các bên liên quan đến hệ thống yêu cầu và ràng buộc kiến trúc.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{figures/chap3_motivation_view.png}
+    \caption{Sơ đồ Motivation View của hệ thống Cổng Một cửa liên thông}
+    \label{fig:archimate-motivation}
+\end{figure}
+
+\subsection{Stakeholders, Drivers và Goals}
+
+Bảng~\ref{tab:motivation-sdg} tổng hợp các bên liên quan, động lực, đánh giá hiện trạng, mục tiêu và kết quả kỳ vọng trong Hình~\ref{fig:archimate-motivation}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|p{3.0cm}|p{11.0cm}|}
+\hline
+\textbf{Thành phần} & \textbf{Nội dung chính} \\
+\hline
+Stakeholders & Hộ kinh doanh; Cán bộ Bộ phận Một cửa; Công chức Chuyên môn (Kinh tế, Địa chính); Lãnh đạo UBND Xã/Phường; Cơ quan Thuế Khu vực; UBND Tỉnh / Sở TT\&TT. \\
+\hline
+Drivers & Áp lực cải cách TTHC \& Đề án 06; Tỷ lệ trễ hạn hồ sơ liên thông cao; Yêu cầu minh bạch \& giải trình SLA. \\
+\hline
+Assessments & Bàn giao giấy/Zalo gây thất lạc hồ sơ; Không tách được Sub-SLA từng bộ phận; Nhập liệu lặp lại sang hệ thống Thuế. \\
+\hline
+Goals & Giảm 35\% thời gian xử lý liên thông; Kiểm soát 100\% Sub-SLA đúng hạn; Truy vết 100\% trách nhiệm xử lý; Liên thông tự động Thuế \& VNeID. \\
+\hline
+Outcomes & Tổng SLA ĐKKD $\le$ 4,0 ngày làm việc; 0\% hồ sơ mất dấu khi luân chuyển giữa các bộ phận. \\
+\hline
+\end{tabular}
+\caption{Các bên liên quan, động lực, đánh giá hiện trạng, mục tiêu và kết quả kỳ vọng}
+\label{tab:motivation-sdg}
+\end{table}
+
+Trong Hình~\ref{fig:archimate-motivation}, quan hệ \textit{Association} gắn cán bộ Một cửa và công chức chuyên môn với tình trạng trễ hạn hồ sơ liên thông. Khi hồ sơ được chuyển bằng giấy hoặc qua Zalo, cán bộ khó xác định thời điểm bàn giao và bộ phận đang giữ hồ sơ. Quan hệ \textit{Influence} cho thấy hạn chế này thúc đẩy mục tiêu rút ngắn thời gian xử lý.
+
+Quan hệ \textit{Realization} cho biết kết quả nào cụ thể hóa mục tiêu. Chẳng hạn, tỷ lệ hồ sơ mất dấu khi bàn giao bằng 0\% là một chỉ báo cho khả năng truy vết. Để xác định trách nhiệm của từng bộ phận, nhật ký còn cần ghi nhận người giao, người nhận và thời điểm chuyển hồ sơ.
+
+\subsection{Requirements và Constraints}
+
+Từ các mục tiêu (\textit{Goals}) và nguyên tắc kiến trúc (\textit{Principles}), hệ thống xác định bộ yêu cầu kiến trúc (\textit{Requirements}) và các ràng buộc (\textit{Constraints}) làm cơ sở triển khai cho các tầng bên dưới (Bảng~\ref{tab:motivation-req-const}).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|p{1.6cm}|p{3.6cm}|p{8.8cm}|}
+\hline
+\textbf{Mã} & \textbf{Loại / Tên} & \textbf{Mô tả tóm tắt} \\
+\hline
+REQ-01 & Điều phối liên thông đa bộ phận & Phân luồng tuần tự và song song qua Một cửa, Kinh tế, Địa chính, Thuế, Lãnh đạo và Văn thư. \\
+\hline
+REQ-02 & Theo dõi Sub-SLA \& Leo thang & Tính Sub-SLA riêng từng bộ phận, cảnh báo mốc 80\% và tự động leo thang khi quá hạn 100\%. \\
+\hline
+REQ-03 & Nhật ký xử lý bất biến & Ghi nối tiếp (\textit{append-only}) mọi thao tác bàn giao, ký số, tạm dừng/gia hạn SLA. \\
+\hline
+REQ-04 & Tạm dừng SLA khi chờ bổ sung & Tự động \textit{Pause} đồng hồ Sub-SLA khi yêu cầu bổ sung và \textit{Resume} khi hồ sơ được nộp lại. \\
+\hline
+REQ-05 & Liên thông Thuế \& VNeID tin cậy & Kết nối bất đồng bộ qua trục LGSP với cơ chế hàng đợi Retry/DLQ chịu lỗi gián đoạn. \\
+\hline
+RB1 & Ràng buộc pháp lý & Tuân thủ Khung kiến trúc Chính phủ điện tử VN 2.0 và Nghị định 61/2018/NĐ-CP. \\
+\hline
+RB2 & Ràng buộc hạ tầng & Hạ tầng CNTT và đường truyền tại cấp xã/phường còn hạn chế, dễ gián đoạn. \\
+\hline
+\end{tabular}
+\caption{Yêu cầu và ràng buộc của Cổng Một cửa liên thông}
+\label{tab:motivation-req-const}
+\end{table}
+
+\subsection{Hiện thực hóa mục tiêu và yêu cầu}
+
+Hình~\ref{fig:chap3-goal-realization} cho thấy nguyên tắc phân định trách nhiệm (NT2) chi phối cả việc cảnh báo trễ hạn (REQ-02) và tạm dừng tính thời gian khi chờ bổ sung hồ sơ (REQ-04). Hai yêu cầu này cùng giúp kiểm soát thời hạn của từng bộ phận. Ràng buộc hạ tầng (RB2) tác động đến việc điều phối hồ sơ (REQ-01), còn ràng buộc pháp lý (RB1) tác động đến kết nối Thuế và VNeID (REQ-05).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{figures/chap3_goal_realization.png}
+    \caption{Quan hệ giữa nguyên tắc, ràng buộc, yêu cầu và mục tiêu (Goal Realization View)}
+    \label{fig:chap3-goal-realization}
+\end{figure}
+
+Mốc tối đa 4 ngày làm việc áp dụng cho toàn bộ quá trình đăng ký kinh doanh. Một hồ sơ vẫn có thể hoàn tất trong 4 ngày dù một bộ phận vượt thời hạn riêng nếu các bước khác kết thúc sớm. Vì vậy, khi đánh giá hai mục tiêu trong Hình~\ref{fig:chap3-goal-realization}, cần đối chiếu tổng thời gian xử lý với thời gian của từng bộ phận. Để kiểm chứng mức giảm 35\%, cần thêm số liệu thời gian xử lý trước khi triển khai.
+
+Có thể đọc Hình~\ref{fig:chap3-requirements-realization} từ phải sang trái để xác định thành phần ứng dụng nào cung cấp dịch vụ cho từng quy trình. Chẳng hạn, với REQ-04, dịch vụ tính Sub-SLA hỗ trợ cả hai bước tạm dừng đồng hồ khi yêu cầu bổ sung và tiếp tục tính giờ khi nhận lại hồ sơ. Với REQ-05, hình minh họa nhánh cấp mã số thuế qua bộ tích hợp LGSP.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{figures/chap3_requirements_realization.png}
+    \caption{Truy vết năm yêu cầu đến quy trình và ứng dụng (Requirements Realization View)}
+    \label{fig:chap3-requirements-realization}
+\end{figure}
+
+Việc dùng chung dịch vụ tính Sub-SLA cho REQ-02 và REQ-04 giúp đồng bộ thời điểm cảnh báo với thời gian xử lý thực tế. Khi hộ kinh doanh nộp lại hồ sơ, đồng hồ cần tiếp tục từ thời lượng đã tích lũy trước khi tạm dừng. Nếu tính lại từ đầu, hệ thống có thể bỏ sót cảnh báo ở mốc 80\% thời hạn.
+
+\section{Business Architecture View}
+\subsection{Actors, Roles và phân tách trách nhiệm giữa các bộ phận}
+\subsection{Business Services và Business Processes}
+
+\section{Application và Data Architecture View}
+\subsection{Các thành phần ứng dụng và dịch vụ ứng dụng}
+\subsection{Các đối tượng dữ liệu trọng tâm (Hồ sơ, Nhiệm vụ, SLA, Nhật ký xử lý)}
+\subsection{Liên kết giữa tầng Ứng dụng và Nghiệp vụ}
+
+\section{Technology Architecture View}
+
+\textit{Technology Architecture View} mô hình hóa hạ tầng vật lý, phần mềm hệ thống (\textit{System Software}), mạng truyền thông (\textit{Communication Network}) và các tạo phẩm triển khai (\textit{Artifacts}) nhằm vận hành các thành phần ứng dụng đã thiết kế ở tầng trên. Kiến trúc công nghệ được tổ chức theo mô hình tập trung tại hạ tầng Cloud của tỉnh kết nối về UBND xã/phường, đáp ứng ràng buộc hạ tầng cấp xã còn hạn chế (\textit{RB2}) và tuân thủ phân vùng an toàn thông tin theo Khung kiến trúc Chính phủ điện tử Việt Nam 2.0 (\textit{RB1}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{figures/chap3_technology_view.png}
+    \caption{Kiến trúc Công nghệ và Triển khai mục tiêu (Technology Architecture View)}
+    \label{fig:chap3-technology-view}
+\end{figure}
+
+\subsection{Các thành phần hạ tầng và Technology Services}
+
+Như minh họa trong Hình~\ref{fig:chap3-technology-view}, hạ tầng triển khai mục tiêu được phân tách thành \textbf{5 vùng mạng} độc lập để cô lập rủi ro bảo mật và đảm bảo tính sẵn sàng cao:
+
+\begin{enumerate}
+    \item \textbf{Vùng Truy cập UBND Xã \& Người dân:} Bao gồm \textit{Máy trạm Cán bộ Xã \& USB Token CA} cùng các thiết bị truy cập của Chủ hộ kinh doanh. Người dùng truy cập vào hệ thống trung tâm thông qua \textit{Internet Công cộng (TLS 1.3)} mà không lưu trữ dữ liệu nghiệp vụ cục bộ tại máy trạm.
+    \item \textbf{Vùng DMZ (Bảo mật Biên Cloud Tỉnh):} Đóng vai trò cửa ngõ kiểm soát mọi lưu lượng đi vào từ bên ngoài, gồm \textit{Cụm WAF \& Cân bằng tải (Load Balancer)} vận hành \textit{Nginx Ingress \& ModSecurity WAF} để lọc tấn công lớp ứng dụng và \textit{Máy chủ API Gateway} chạy \textit{Kong / APISIX Gateway} phục vụ định tuyến, giới hạn tốc độ và xác thực SSO/JWT.
+    \item \textbf{Vùng Ứng dụng \& Điều phối (App Cluster):} Chứa \textit{Cụm Kubernetes App \& Workflow Cluster} vận hành \textit{Zeebe / Camunda Workflow Runtime} để thực thi các tiến trình nghiệp vụ và quản lý trạng thái quy trình; đồng thời tách riêng \textit{Cụm Message Broker} chạy \textit{Apache Kafka / RabbitMQ Broker} làm trục sự kiện trung gian chịu tải bất đồng bộ.
+    \item \textbf{Vùng Dữ liệu HA \& Lưu trữ WORM:} Đảm bảo an toàn và toàn vẹn dữ liệu lõi thông qua \textit{Cụm CSDL PostgreSQL HA (Primary/Standby)} sử dụng cơ chế tự động chuyển đổi dự phòng \textit{PostgreSQL 16 HA + Patroni}, kết hợp cùng hệ thống \textit{Lưu trữ Đối tượng \& Nhật ký WORM (MinIO)} kích hoạt chế độ khóa ghi \textit{MinIO Object Lock (WORM Mode)} để bảo vệ hồ sơ số và nhật ký bất biến.
+    \item \textbf{Vùng Liên thông LGSP (Mạng TSLCD):} Cách ly các giao dịch liên cơ quan thông qua \textit{Nút Bảo mật Liên thông LGSP \& HSM Client} chạy \textit{LGSP Security Adapter \& mTLS}, kết nối trực tiếp tới trục LGSP của tỉnh, Hệ thống Thuế, VNeID và Dịch vụ Ký số HSM qua \textit{Mạng Truyền số liệu Chuyên dùng (TSLCD)}.
+\end{enumerate}
+
+Bảng~\ref{tab:chap3-tech-catalog} tổng hợp danh mục các thành phần hạ tầng, phần mềm hệ thống và vai trò cung cấp dịch vụ công nghệ trong kiến trúc mục tiêu.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|p{2.2cm}|p{3.4cm}|p{3.4cm}|p{4.8cm}|}
+\hline
+\textbf{Vùng mạng} & \textbf{Node hạ tầng} & \textbf{System Software} & \textbf{Dịch vụ công nghệ \& Vai trò NFR} \\
+\hline
+1. Truy cập Xã \& Người dân & Máy trạm Cán bộ Xã \& USB Token CA & Trình duyệt Web, Trình điều khiển Token CA & Kênh truy cập đầu cuối, ký số phía cán bộ qua kết nối \textit{Internet Công cộng (TLS 1.3)}. \\
+\hline
+2. Vùng DMZ (Biên Cloud) & Cụm WAF \& Cân bằng tải (Load Balancer) & Nginx Ingress \& ModSecurity WAF & Cân bằng tải HTTP/HTTPS, tường lửa ứng dụng Web (NFR-01, NFR-06). \\
+\hline
+2. Vùng DMZ (Biên Cloud) & Máy chủ API Gateway & Kong / APISIX Gateway & Xác thực tập trung SSO/RBAC, định tuyến API và giới hạn tốc độ truy cập (NFR-01). \\
+\hline
+3. App Cluster & Cụm Kubernetes App \& Workflow Cluster & Zeebe / Camunda Workflow Runtime & Thực thi quy trình liên thông đa bộ phận, điều phối container tự phục hồi (NFR-04, NFR-05). \\
+\hline
+3. App Cluster & Cụm Message Broker & Apache Kafka / RabbitMQ Broker & Hàng đợi thông điệp bất đồng bộ, đệm sự kiện SLA, Audit và Outbox (NFR-02, NFR-05). \\
+\hline
+4. Dữ liệu \& WORM & Cụm CSDL PostgreSQL HA & PostgreSQL 16 HA + Patroni & Lưu trữ có cấu trúc hồ sơ, nhiệm vụ, Sub-SLA, Outbox với cơ chế dự phòng Primary/Standby (NFR-02, NFR-06). \\
+\hline
+4. Dữ liệu \& WORM & Lưu trữ Đối tượng \& Nhật ký WORM (MinIO) & MinIO Object Lock (WORM Mode) & Lưu trữ tệp hồ sơ, GCN ký số và nhật ký bất biến chống sửa xóa (NFR-03, NT4). \\
+\hline
+5. Liên thông LGSP & Nút Bảo mật Liên thông LGSP \& HSM Client & LGSP Security Adapter \& mTLS & Bảo mật hai chiều mTLS qua \textit{Mạng TSLCD}, giao tiếp Thuế, VNeID và ký số HSM/CA (REQ-05, RB1). \\
+\hline
+\end{tabular}
+\caption{Danh mục thành phần hạ tầng và dịch vụ công nghệ (Technology Portfolio)}
+\label{tab:chap3-tech-catalog}
+\end{table}
+
+\subsection{Liên kết triển khai giữa Ứng dụng và Hạ tầng}
+
+Trong ngôn ngữ ArchiMate, các thành phần ứng dụng ở mức logic được đóng gói thành các tạo phẩm phần mềm (\textit{Artifacts}) thông qua quan hệ \textit{Realization}, sau đó được gán (\textit{Assignment}) lên các nút phần cứng/hạ tầng (\textit{Nodes}) tương ứng. Bảng~\ref{tab:chap3-app-tech-mapping} thể hiện ánh xạ triển khai chi tiết từ tầng Ứng dụng xuống tầng Công nghệ.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|p{3.6cm}|p{3.4cm}|p{3.5cm}|p{3.3cm}|}
+\hline
+\textbf{Thành phần Ứng dụng} & \textbf{Tạo phẩm (Artifact)} & \textbf{Node / System Software triển khai} & \textbf{Kết nối \& Luồng dữ liệu chính} \\
+\hline
+Cổng DVC Hộ kinh doanh; Bàn làm việc Cán bộ; Dashboard SLA Lãnh đạo & \texttt{one-stop-ui-bundle.tar} & Cụm Kubernetes App \& Workflow Cluster (phục vụ qua DMZ WAF \& API Gateway) & Giao tiếp HTTPS/TLS 1.3 từ máy trạm xã và thiết bị công dân vào API Gateway. \\
+\hline
+Phân hệ Quản lý Hồ sơ; Workflow Engine; Dịch vụ Sub-SLA; Dịch vụ Thông báo & \texttt{case-sla-orchestrator.jar} & Cụm Kubernetes App \& Workflow Cluster (\textit{Zeebe / Camunda Runtime}) & Đọc/ghi trạng thái xuống \textit{PostgreSQL 16 HA}; phát/nhận sự kiện qua \textit{Kafka / RabbitMQ}. \\
+\hline
+Dịch vụ Nhật ký Bất biến (Audit Log) & \texttt{immutable-audit-service.jar} & Cụm Kubernetes App \& Workflow Cluster & Tiêu thụ sự kiện bất đồng bộ từ \textit{Message Broker}; ghi nối tiếp kèm chuỗi băm vào \textit{MinIO WORM}. \\
+\hline
+Bộ Tích hợp Trục LGSP (Retry/DLQ); Kết nối Ký số HSM & \texttt{lgsp-tax-vneid-adapter.jar} & Nút Bảo mật Liên thông LGSP \& HSM Client (\textit{mTLS}) & Đọc bản tin Outbox từ \textit{Message Broker}, truyền qua \textit{Mạng TSLCD} tới Thuế, VNeID, DVCQG và HSM. \\
+\hline
+\end{tabular}
+\caption{Ma trận ánh xạ triển khai giữa tầng Ứng dụng và tầng Công nghệ}
+\label{tab:chap3-app-tech-mapping}
+\end{table}
+
+Cấu trúc triển khai trên giải quyết trực diện các bài toán cốt lõi của Biến thể B:
+\begin{itemize}
+    \item \textbf{Cách ly lỗi mạng cấp xã (đáp ứng RB2, NT3):} Cán bộ xã chỉ thao tác trên giao diện nhẹ \texttt{one-stop-ui-bundle.tar} qua TLS 1.3; toàn bộ trạng thái tiến trình và đồng hồ Sub-SLA nằm tập trung trên cụm Kubernetes và PostgreSQL HA tại Cloud Tỉnh. Khi đường truyền tới Cơ quan Thuế hoặc VNeID gián đoạn, \texttt{lgsp-tax-vneid-adapter.jar} giữ bản tin trong hàng đợi Outbox/DLQ trên Message Broker để tự động thử lại mà không làm treo màn hình thao tác của cán bộ Một cửa.
+    \item \textbf{Đảm bảo tính bất biến và chống chối bỏ (đáp ứng REQ-03, NT4):} Tệp thực thi \texttt{immutable-audit-service.jar} tách biệt khỏi dịch vụ nghiệp vụ chính và ghi thẳng xuống vùng \textit{MinIO Object Lock (WORM Mode)}. Do chính sách khóa ghi WORM ngăn chặn mọi thao tác sửa hoặc xóa ở cấp lưu trữ đối tượng, không một tài khoản quản trị hay lỗi phần mềm nào có thể làm sai lệch lịch sử bàn giao và tính toán Sub-SLA.
+    \item \textbf{Đảm bảo an toàn thông tin liên thông (đáp ứng NFR-01, RB1):} Mọi kết nối ra bên ngoài hệ thống hành chính công phải đi qua \textit{Nút Bảo mật Liên thông LGSP} sử dụng chứng thư số hai chiều (\textit{mTLS}) trên hạ tầng \textit{Mạng TSLCD} chuyên dùng, tách biệt hoàn toàn với vùng DMZ phục vụ công dân trên Internet công cộng.
+\end{itemize}
+
+\section{Implementation and Migration View}
+
+\textit{Implementation and Migration View} chuyển hóa các phân tích khoảng cách và lộ trình chuyển đổi ở Chương~2 sang biểu diễn hình thức bằng ngôn ngữ ArchiMate 3.1, giúp truy vết rõ mỗi gói công việc triển khai sẽ tạo ra sản phẩm gì và lấp đầy khoảng trống nào trên kiến trúc mục tiêu.
+
+\subsection{Mô hình hóa Plateau, Gap và Work Package}
+
+Hình~\ref{fig:chap3-migration-view} trình bày sơ đồ \textit{Implementation and Migration View} gồm ba lớp thành phần liên kết chặt chẽ từ dưới lên trên thông qua các quan hệ hiện thực hóa (\textit{Realization}) và liên kết (\textit{Association}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{figures/chap3_migration_view.png}
+    \caption{Mô hình hóa lộ trình chuyển đổi (Implementation and Migration View)}
+    \label{fig:chap3-migration-view}
+\end{figure}
+
+Cấu trúc mô hình hóa trên Hình~\ref{fig:chap3-migration-view} được tổ chức theo ba tầng logic:
+\begin{enumerate}
+    \item \textbf{Tầng Gói công việc thực thi (\textit{Work Packages}):} Gồm 5 gói công việc \textbf{WP1} đến \textbf{WP5} đại diện cho các đầu việc kỹ thuật và triển khai cụ thể trong khung thời gian 9 tháng.
+    \item \textbf{Tầng Giao phẩm bàn giao (\textit{Deliverables}):} Gồm 5 giao phẩm cụ thể được hiện thực hóa trực tiếp bởi các \textit{Work Package} tương ứng, đóng vai trò điểm kiểm chứng nghiệm thu của từng chặng triển khai.
+    \item \textbf{Tầng Trục thời gian Bình cảnh \& Khoảng trống (\textit{Plateaus \& Gaps}):} Biểu diễn chuỗi chuyển dịch liên tiếp từ \textit{Plateau 0} (Hiện trạng Bán thủ công) qua \textit{Gap 1} đến \textit{Plateau 1} (T1--T3), qua \textit{Gap 2} đến \textit{Plateau 2} (T4--T6) và qua \textit{Gap 3} để đạt trạng thái đích \textit{Plateau 3} (T7--T9).
+\end{enumerate}
+
+Để bảo đảm tính liên kết xuyên suốt giữa các View trong Chương~3, Bảng~\ref{tab:chap3-migration-mapping} ánh xạ chi tiết từng \textit{Plateau}, \textit{Gap}, \textit{Work Package} và \textit{Deliverable} sang các thành phần tầng Ứng dụng và Công nghệ tương ứng sẽ được bàn giao ở mỗi mốc.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|p{2.2cm}|p{2.2cm}|p{2.5cm}|p{2.8cm}|p{3.5cm}|}
+\hline
+\textbf{Plateau đích} & \textbf{Gap được đóng} & \textbf{Work Package} & \textbf{Deliverable} & \textbf{Thành phần Application / Technology được bàn giao} \\
+\hline
+\multirow{2}{2.2cm}{Plateau 1: Liên thông Nội bộ \& Sub-SLA (T1--T3)} & \multirow{2}{2.2cm}{Gap 1: Thiếu Workflow, Sub-SLA \& Audit bất biến} & WP1: Chuẩn hóa quy trình \& Dựng lõi Case + Workflow & Hệ thống Một cửa \& Workflow Liên thông Nội bộ & Cổng DVC HKD, Bàn làm việc Cán bộ, Case Mgmt, Workflow Engine (\textit{Zeebe/Camunda}), PostgreSQL HA, DMZ WAF/API Gateway. \\
+\cline{3-5}
+ & & WP2: Xây dựng Sub-SLA Engine \& Nhật ký Bất biến & Mô-đun Sub-SLA \& Kho Audit Append-Only & Dịch vụ Giám sát Sub-SLA, Dịch vụ Thông báo Đa kênh, Dịch vụ Nhật ký Bất biến (\texttt{immutable-audit-service.jar}), Lưu trữ MinIO WORM. \\
+\hline
+\multirow{2}{2.2cm}{Plateau 2: Liên thông LGSP Thuế/VNeID \& Ký số (T4--T6)} & \multirow{2}{2.2cm}{Gap 2: Chưa kết nối tự động LGSP \& HSM} & WP3: Tích hợp Trục LGSP (Thuế, VNeID, DVCQG) + Queue & Adapter Liên thông LGSP Bất đồng bộ & Cụm Message Broker (\textit{Kafka/RabbitMQ}), Bộ Tích hợp LGSP (\texttt{lgsp-tax-vneid-adapter.jar}), Nút Bảo mật LGSP \& mTLS qua Mạng TSLCD. \\
+\cline{3-5}
+ & & WP4: Tích hợp Ký số HSM/CA \& Kho kết quả điện tử & Mô-đun Ký số \& Cấp GCN Điện tử & Tích hợp Dịch vụ Ký số HSM/CA, Kho Tài liệu \& Kết quả Điện tử (DMS) trên MinIO. \\
+\hline
+Plateau 3: Kiến trúc Mục tiêu Hoàn chỉnh (T7--T9) & Gap 3: Thiếu Dashboard SLA, tối ưu tải \& DR & WP5: Dashboard Lãnh đạo, Diễn tập DR \& Đào tạo xã & Dashboard SLA \& Quy trình Vận hành Chuẩn & Dashboard Giám sát SLA Lãnh đạo, cơ chế Failover/DR cho PostgreSQL HA \& Kubernetes, tài liệu vận hành chuẩn tại xã/phường. \\
+\hline
+\end{tabular}
+\caption{Ánh xạ mô hình Implementation and Migration sang tầng Ứng dụng và Công nghệ}
+\label{tab:chap3-migration-mapping}
+\end{table}

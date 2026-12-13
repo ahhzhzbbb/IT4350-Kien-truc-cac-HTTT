@@ -1,0 +1,152 @@
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.0.0">
+  <diagram id="chap3_technology_view" name="Technology Architecture View">
+    <mxGraphModel dx="1320" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1260" pageHeight="660" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- CỘT 1: VÙNG 1 & VÙNG 2 -->
+        <mxCell id="z1" value="1. Vùng Truy cập Xã &amp;amp; Người dân" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#F8FAFC;strokeColor=#475569;dashed=1;shape=mxgraph.archimate3.application;appType=grouping;archiType=square;container=1;collapsible=0;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#1F3A56;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="275" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="n_client" value="Máy trạm Cán bộ Xã&lt;br&gt;&amp;amp; USB Token CA" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#D5EFE5;strokeColor=#3B7A63;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=node;archiType=square;fontSize=12;" vertex="1" parent="z1">
+          <mxGeometry x="18" y="44" width="239" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="net_inet" value="Internet Công cộng&lt;br&gt;(TLS 1.3)" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#E6F6F0;strokeColor=#3B7A63;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=netw;archiType=square;fontSize=12;" vertex="1" parent="z1">
+          <mxGeometry x="18" y="138" width="239" height="58" as="geometry" />
+        </mxCell>
+
+        <mxCell id="z2" value="2. Vùng DMZ (Biên Cloud)" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#F8FAFC;strokeColor=#475569;dashed=1;shape=mxgraph.archimate3.application;appType=grouping;archiType=square;container=1;collapsible=0;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#1F3A56;" vertex="1" parent="1">
+          <mxGeometry x="20" y="275" width="275" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="n_waf" value="Cụm WAF &amp;amp; Load Balancer" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#D5EFE5;strokeColor=#3B7A63;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=node;archiType=square;container=1;collapsible=0;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;" vertex="1" parent="z2">
+          <mxGeometry x="18" y="44" width="239" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_waf" value="Nginx Ingress &amp;amp;&lt;br&gt;ModSecurity WAF" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#BFE8D9;strokeColor=#2D6A54;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=sysSw;archiType=square;fontSize=12;" vertex="1" parent="n_waf">
+          <mxGeometry x="14" y="44" width="211" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="n_gw" value="Máy chủ API Gateway" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#D5EFE5;strokeColor=#3B7A63;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=node;archiType=square;container=1;collapsible=0;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;" vertex="1" parent="z2">
+          <mxGeometry x="18" y="204" width="239" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_gw" value="Kong / APISIX Gateway&lt;br&gt;(SSO / RBAC / Rate Limit)" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#BFE8D9;strokeColor=#2D6A54;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=sysSw;archiType=square;fontSize=12;" vertex="1" parent="n_gw">
+          <mxGeometry x="14" y="44" width="211" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- CỘT 2: VÙNG 3 & VÙNG 4 -->
+        <mxCell id="z3" value="3. Vùng Ứng dụng &amp;amp; Điều phối (App Cluster)" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#F8FAFC;strokeColor=#475569;dashed=1;shape=mxgraph.archimate3.application;appType=grouping;archiType=square;container=1;collapsible=0;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#1F3A56;" vertex="1" parent="1">
+          <mxGeometry x="350" y="20" width="540" height="345" as="geometry" />
+        </mxCell>
+        <mxCell id="n_k8s" value="Cụm Kubernetes App &amp;amp; Workflow" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#D5EFE5;strokeColor=#3B7A63;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=node;archiType=square;container=1;collapsible=0;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;" vertex="1" parent="z3">
+          <mxGeometry x="18" y="44" width="296" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_wf" value="Zeebe / Camunda Workflow Runtime" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#BFE8D9;strokeColor=#2D6A54;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=sysSw;archiType=square;fontSize=12;" vertex="1" parent="n_k8s">
+          <mxGeometry x="14" y="42" width="268" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="art_ui" value="one-stop-ui-bundle.tar" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#ECF9F3;strokeColor=#3B7A63;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=artifact;archiType=square;fontSize=11;fontFamily=Courier New;" vertex="1" parent="n_k8s">
+          <mxGeometry x="14" y="106" width="268" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="art_orch" value="case-sla-orchestrator.jar" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#ECF9F3;strokeColor=#3B7A63;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=artifact;archiType=square;fontSize=11;fontFamily=Courier New;" vertex="1" parent="n_k8s">
+          <mxGeometry x="14" y="162" width="268" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="art_audit" value="immutable-audit-service.jar" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#ECF9F3;strokeColor=#3B7A63;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=artifact;archiType=square;fontSize=11;fontFamily=Courier New;" vertex="1" parent="n_k8s">
+          <mxGeometry x="14" y="218" width="268" height="44" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n_mq" value="Cụm Message&lt;br&gt;Broker" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#D5EFE5;strokeColor=#3B7A63;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=node;archiType=square;container=1;collapsible=0;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;" vertex="1" parent="z3">
+          <mxGeometry x="350" y="44" width="172" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_mq" value="Apache Kafka /&lt;br&gt;RabbitMQ&lt;br&gt;&lt;br&gt;(Event Bus,&lt;br&gt;Outbox, DLQ)" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#BFE8D9;strokeColor=#2D6A54;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=sysSw;archiType=square;fontSize=12;" vertex="1" parent="n_mq">
+          <mxGeometry x="14" y="60" width="144" height="190" as="geometry" />
+        </mxCell>
+
+        <mxCell id="z4" value="4. Vùng Dữ liệu &amp;amp; WORM" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#F8FAFC;strokeColor=#475569;dashed=1;shape=mxgraph.archimate3.application;appType=grouping;archiType=square;container=1;collapsible=0;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#1F3A56;" vertex="1" parent="1">
+          <mxGeometry x="350" y="410" width="540" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="n_pg" value="Cụm CSDL PostgreSQL HA" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#D5EFE5;strokeColor=#3B7A63;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=node;archiType=square;container=1;collapsible=0;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;" vertex="1" parent="z4">
+          <mxGeometry x="18" y="44" width="240" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_pg" value="PostgreSQL 16 HA&lt;br&gt;+ Patroni&lt;br&gt;(Primary / Standby)" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#BFE8D9;strokeColor=#2D6A54;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=sysSw;archiType=square;fontSize=12;" vertex="1" parent="n_pg">
+          <mxGeometry x="14" y="46" width="212" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="n_minio" value="Lưu trữ Đối tượng WORM" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#D5EFE5;strokeColor=#3B7A63;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=node;archiType=square;container=1;collapsible=0;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;" vertex="1" parent="z4">
+          <mxGeometry x="282" y="44" width="240" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_minio" value="MinIO Object Lock&lt;br&gt;(WORM Mode)&lt;br&gt;DMS &amp;amp; Nhật ký bất biến" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#BFE8D9;strokeColor=#2D6A54;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=sysSw;archiType=square;fontSize=12;" vertex="1" parent="n_minio">
+          <mxGeometry x="14" y="46" width="212" height="86" as="geometry" />
+        </mxCell>
+
+        <!-- CỘT 3: VÙNG 5 -->
+        <mxCell id="z5" value="5. Vùng Liên thông LGSP (TSLCD)" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#F8FAFC;strokeColor=#475569;dashed=1;shape=mxgraph.archimate3.application;appType=grouping;archiType=square;container=1;collapsible=0;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#1F3A56;" vertex="1" parent="1">
+          <mxGeometry x="965" y="20" width="265" height="605" as="geometry" />
+        </mxCell>
+        <mxCell id="n_lgsp" value="Nút Bảo mật LGSP &amp;amp; HSM" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#D5EFE5;strokeColor=#3B7A63;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=node;archiType=square;container=1;collapsible=0;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;" vertex="1" parent="z5">
+          <mxGeometry x="18" y="44" width="229" height="236" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_lgsp" value="LGSP Security Adapter&lt;br&gt;&amp;amp; mTLS" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#BFE8D9;strokeColor=#2D6A54;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=sysSw;archiType=square;fontSize=12;" vertex="1" parent="n_lgsp">
+          <mxGeometry x="14" y="48" width="201" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="art_lgsp" value="lgsp-tax-vneid-&lt;br&gt;adapter.jar" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#ECF9F3;strokeColor=#3B7A63;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=artifact;archiType=square;fontSize=11;fontFamily=Courier New;" vertex="1" parent="n_lgsp">
+          <mxGeometry x="14" y="142" width="201" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="net_tslcd" value="Mạng Truyền số liệu&lt;br&gt;Chuyên dùng (TSLCD)" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#E6F6F0;strokeColor=#3B7A63;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=netw;archiType=square;fontSize=12;" vertex="1" parent="z5">
+          <mxGeometry x="18" y="330" width="229" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_sys" value="Hệ thống ngoài liên thông&lt;br&gt;• Tổng cục Thuế (MST)&lt;br&gt;• VNeID / CSDL Dân cư&lt;br&gt;• Cổng DVCQG &amp;amp; HSM/CA" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#64748B;dashed=1;fontColor=#1F2937;shape=mxgraph.archimate3.application;appType=grouping;archiType=square;fontSize=11;align=left;spacingLeft=12;" vertex="1" parent="z5">
+          <mxGeometry x="18" y="464" width="229" height="116" as="geometry" />
+        </mxCell>
+
+        <!-- ĐƯỜNG KẾT NỐI (Mọi cạnh parent="1", 0 cắt chéo, tránh nhãn vùng) -->
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=none;strokeColor=#3B536E;strokeWidth=1.4;" edge="1" parent="1" source="n_client" target="net_inet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.84;exitY=1;exitDx=0;exitDy=0;entryX=0.84;entryY=0;entryDx=0;entryDy=0;endArrow=open;endFill=0;endSize=9;strokeColor=#3B536E;strokeWidth=1.4;" edge="1" parent="1" source="net_inet" target="n_waf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=open;endFill=0;endSize=9;strokeColor=#3B536E;strokeWidth=1.4;" edge="1" parent="1" source="n_waf" target="n_gw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- DMZ (API Gateway) -> K8s Cluster -->
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=open;endFill=0;endSize=9;strokeColor=#3B536E;strokeWidth=1.4;" edge="1" parent="1" source="n_gw" target="n_k8s">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="322" y="542" />
+              <mxPoint x="322" y="204" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- K8s <-> Message Broker -->
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;startArrow=open;startFill=0;startSize=8;endArrow=open;endFill=0;endSize=8;strokeColor=#3B536E;strokeWidth=1.4;" edge="1" parent="1" source="n_k8s" target="n_mq">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- K8s -> PostgreSQL HA & MinIO WORM (lệch phải tránh chữ 4. Vùng Dữ liệu & WORM) -->
+        <mxCell id="e6" value="SQL / Outbox" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.67;exitY=1;exitDx=0;exitDy=0;entryX=0.82;entryY=0;entryDx=0;entryDy=0;endArrow=open;endFill=0;endSize=9;strokeColor=#3B536E;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_k8s" target="n_pg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="WORM / DMS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.88;exitY=1;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;endArrow=open;endFill=0;endSize=9;strokeColor=#3B536E;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_k8s" target="n_minio">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="628" y="388" />
+              <mxPoint x="716" y="388" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Message Broker <-> Nút LGSP -> TSLCD -> Hệ thống ngoài -->
+        <mxCell id="e8" value="Retry / DLQ" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.45;exitDx=0;exitDy=0;entryX=0;entryY=0.54;entryDx=0;entryDy=0;startArrow=open;startFill=0;startSize=8;endArrow=open;endFill=0;endSize=8;strokeColor=#3B536E;strokeWidth=1.4;fontSize=10;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_mq" target="n_lgsp">
+          <mxGeometry y="8" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="mTLS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=none;strokeColor=#3B536E;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_lgsp" target="net_tslcd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=open;endFill=0;endSize=9;strokeColor=#3B536E;strokeWidth=1.4;" edge="1" parent="1" source="net_tslcd" target="ext_sys">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

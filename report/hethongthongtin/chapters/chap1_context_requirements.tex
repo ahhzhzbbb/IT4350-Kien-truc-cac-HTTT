@@ -1,0 +1,235 @@
+% ======================================================================
+% CHƯƠNG 1. PHÂN TÍCH BỐI CẢNH VÀ YÊU CẦU NGHIỆP VỤ
+% ======================================================================
+\chapter{Phân tích bối cảnh và yêu cầu nghiệp vụ}
+
+
+\section{Tổng quan bài toán}
+
+\subsection{Bối cảnh tổ chức và nghiệp vụ Một cửa cấp xã/phường}
+
+Bộ phận Một cửa cấp xã/phường là đầu mối tiếp nhận hồ sơ, hướng dẫn người dân thực hiện thủ tục hành chính và trả kết quả giải quyết. Trong quá trình xử lý, một số thủ tục cần có sự phối hợp giữa nhiều bộ phận chuyên môn trước khi hoàn tất.
+
+Trong phạm vi đồ án, quy trình được mô hình hóa với ba nhóm tác nhân chính:
+\begin{itemize}
+    \item \textbf{Bộ phận Một cửa:} Tiếp nhận hồ sơ, theo dõi tiến độ và trả kết quả.
+    \item \textbf{Các bộ phận chuyên môn:} Thực hiện các nhiệm vụ xử lý theo chức năng được phân công.
+    \item \textbf{Lãnh đạo:} Giám sát tiến độ và xem xét các trường hợp phát sinh.
+\end{itemize}
+
+Mỗi hồ sơ có thể trải qua nhiều công đoạn xử lý nối tiếp nhau. Mỗi công đoạn được giao cho một bộ phận phụ trách với trách nhiệm và thời hạn hoàn thành riêng. Do đó, việc quản lý không chỉ dừng lại ở trạng thái tổng thể của hồ sơ mà còn cần theo dõi tiến độ và trách nhiệm tại từng công đoạn.
+
+\subsection{Các vấn đề tồn đọng trong xử lý hồ sơ qua nhiều bộ phận}
+
+Quá trình phối hợp giữa nhiều bộ phận có thể phát sinh một số hạn chế:
+\begin{itemize}
+    \item \textbf{Khó theo dõi tiến độ:} Không xác định rõ hồ sơ đang được bộ phận nào xử lý và đang ở công đoạn nào.
+    \item \textbf{Khó xác định trách nhiệm:} Thông tin bàn giao và đơn vị chịu trách nhiệm tại từng thời điểm chưa được theo dõi xuyên suốt.
+    \item \textbf{Khó kiểm soát thời hạn:} Việc chỉ theo dõi thời hạn tổng thể khiến khó phát hiện công đoạn gây chậm trễ hoặc có nguy cơ quá hạn.
+    \item \textbf{Thiếu thông tin điều phối:} Người quản lý gặp khó khăn khi cần cảnh báo, leo thang hoặc điều chuyển nhiệm vụ quá hạn.
+    \item \textbf{Hạn chế khả năng truy vết:} Lịch sử xử lý, thay đổi trạng thái và bàn giao hồ sơ có thể không được ghi nhận đầy đủ.
+\end{itemize}
+
+Từ những vấn đề trên, cần xây dựng hệ thống hỗ trợ quản lý hồ sơ xuyên suốt nhiều bộ phận, theo dõi nhiệm vụ và thời hạn tại từng công đoạn, đồng thời ghi nhận lịch sử xử lý nhằm nâng cao khả năng giám sát và điều phối.
+
+
+\section{Phân tích các bên liên quan (Stakeholders)}
+
+\subsection{Danh sách Stakeholders và mối quan tâm}
+
+Các bên liên quan được xác định dựa trên vai trò và mức độ tham gia trong quá trình tiếp nhận, thẩm định và xử lý hồ sơ thủ tục hành chính cho hộ kinh doanh. Cụ thể:
+
+\begin{itemize}
+    \item \textbf{Chủ hộ kinh doanh:} Mong muốn nộp hồ sơ thuận tiện, được hướng dẫn bổ sung khi hồ sơ chưa đầy đủ và theo dõi tiến độ giải quyết.
+
+    \item \textbf{Cán bộ Một cửa:} Chịu trách nhiệm tiếp nhận, kiểm tra thành phần hồ sơ, hướng dẫn bổ sung và luân chuyển hồ sơ đến các bộ phận chuyên môn.
+
+    \item \textbf{Cán bộ chuyên môn:} Thực hiện thẩm định và xử lý hồ sơ theo chức năng được phân công; cần quản lý nhiệm vụ, thời hạn và cập nhật kết quả xử lý.
+
+    \item \textbf{Lãnh đạo đơn vị:} Giám sát tiến độ giải quyết hồ sơ, theo dõi các nhiệm vụ sắp quá hạn hoặc quá hạn và thực hiện điều phối khi cần thiết.
+
+    \item \textbf{Quản trị viên hệ thống:} Quản lý tài khoản, phân quyền, cấu hình quy trình và đảm bảo hệ thống vận hành ổn định.
+\end{itemize}
+
+\subsection{Ma trận phân tích Stakeholders (Stakeholder Analysis Matrix)}
+
+Các bên liên quan được đánh giá theo hai tiêu chí: mức độ quan tâm đến kết quả hệ thống và mức độ ảnh hưởng đến quá trình triển khai, vận hành. Từ đó xác định phương thức tham gia phù hợp.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|p{2.8cm}|p{2.5cm}|p{2.5cm}|p{6.2cm}|}
+\hline
+\textbf{Stakeholder} & \textbf{Mức độ quan tâm} & \textbf{Mức độ ảnh hưởng} & \textbf{Chiến lược tham gia} \\
+\hline
+Chủ hộ kinh doanh & Cao & Trung bình & Cung cấp giao diện nộp hồ sơ, tra cứu trạng thái và nhận thông báo bổ sung. \\
+\hline
+Cán bộ Một cửa & Cao & Cao & Tham gia xác định yêu cầu tiếp nhận, kiểm tra và luân chuyển hồ sơ. \\
+\hline
+Cán bộ chuyên môn & Cao & Cao & Tham gia thiết kế quy trình thẩm định, xử lý nhiệm vụ và theo dõi SLA theo từng bộ phận. \\
+\hline
+Lãnh đạo đơn vị & Cao & Cao & Xác định yêu cầu giám sát, cảnh báo quá hạn và điều phối xử lý. \\
+\hline
+Quản trị viên hệ thống & Trung bình & Cao & Tham gia thiết kế phân quyền, cấu hình quy trình và quản lý vận hành kỹ thuật. \\
+\hline
+\end{tabular}
+\caption{Ma trận phân tích các bên liên quan}
+\label{tab:stakeholder-analysis}
+\end{table}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{stakeholder_view.png}
+    \caption{Phân tích về các bên liên quan}
+    \label{fig:placeholder}
+\end{figure}
+
+\section{Phạm vi hệ thống, ràng buộc và giả định}
+
+\subsection{Phạm vi đồ án (In Scope / Out of Scope)}
+
+Hệ thống Cổng Một cửa cấp xã/phường được xây dựng nhằm hỗ trợ quản lý quá trình tiếp nhận, thẩm định, bổ sung và xử lý hồ sơ thủ tục hành chính cho hộ kinh doanh. Phạm vi đồ án được xác định như sau:
+
+\textbf{Phạm vi thực hiện (In Scope):}
+\begin{itemize}
+    \item Tiếp nhận hồ sơ, ghi nhận thông tin và kiểm tra thành phần hồ sơ ban đầu.
+    \item Hỗ trợ thẩm định hồ sơ và gửi yêu cầu bổ sung khi hồ sơ chưa đáp ứng yêu cầu.
+    \item Quản lý quá trình luân chuyển và xử lý hồ sơ qua nhiều bộ phận chuyên môn.
+    \item Theo dõi nhiệm vụ, người phụ trách và thời hạn xử lý (SLA) tại từng bộ phận.
+    \item Cảnh báo các nhiệm vụ sắp đến hạn hoặc quá hạn, hỗ trợ lãnh đạo giám sát và điều phối.
+    \item Ghi nhận nhật ký xử lý, lịch sử bàn giao và thay đổi trạng thái hồ sơ.
+    \item Theo dõi tiến độ tổng thể và kết quả giải quyết hồ sơ.
+\end{itemize}
+
+\textbf{Ngoài phạm vi thực hiện (Out of Scope):}
+\begin{itemize}
+    \item Xây dựng hệ thống quản lý toàn bộ các thủ tục hành chính ngoài phạm vi hộ kinh doanh.
+    \item Tự động đưa ra quyết định thẩm định hoặc phê duyệt thay cho cán bộ có thẩm quyền.
+    \item Triển khai tích hợp thực tế với các cơ sở dữ liệu và hệ thống thông tin của cơ quan nhà nước khác.
+    \item Xây dựng hạ tầng định danh điện tử, thanh toán trực tuyến và chữ ký số.
+\end{itemize}
+
+\subsection{Ràng buộc của Biến thể B -- Liên thông nhiều bộ phận}
+
+Biến thể B đặt ra yêu cầu hồ sơ phải được xử lý qua nhiều bộ phận, trong đó mỗi bộ phận đảm nhận một hoặc nhiều nhiệm vụ với trách nhiệm và thời hạn riêng. Vì vậy, kiến trúc hệ thống cần đáp ứng các ràng buộc sau:
+
+\begin{itemize}
+    \item \textbf{Phân tách trách nhiệm:} Mỗi nhiệm vụ xử lý phải xác định rõ bộ phận và cán bộ chịu trách nhiệm.
+    \item \textbf{Quản lý luồng xử lý:} Hồ sơ được luân chuyển theo trình tự nghiệp vụ, đảm bảo việc bàn giao giữa các bộ phận được ghi nhận.
+    \item \textbf{Quản lý SLA theo chặng:} Mỗi nhiệm vụ có thời hạn xử lý riêng, đồng thời cần theo dõi thời hạn giải quyết tổng thể của hồ sơ.
+    \item \textbf{Xử lý ngoại lệ:} Hệ thống phải hỗ trợ yêu cầu bổ sung hồ sơ, cảnh báo quá hạn và ghi nhận quá trình xử lý các tình huống phát sinh.
+    \item \textbf{Đảm bảo truy vết:} Các thao tác xử lý, thay đổi trạng thái và bàn giao phải được lưu lại trong nhật ký hệ thống.
+    \item \textbf{Kiểm soát quyền truy cập:} Cán bộ chỉ được thực hiện các thao tác phù hợp với vai trò và nhiệm vụ được phân công.
+\end{itemize}
+
+\subsection{Các giả định bổ sung}
+
+Do đồ án tập trung vào thiết kế kiến trúc và xây dựng prototype minh họa, một số giả định được sử dụng để đơn giản hóa mô hình:
+
+\begin{itemize}
+    \item Quy trình mẫu gồm Bộ phận Một cửa và hai bộ phận chuyên môn A, B. Đây là mô hình giả định để minh họa việc luân chuyển hồ sơ, không đại diện cho cơ cấu tổ chức bắt buộc tại mọi địa phương.
+    \item Trình tự xử lý giữa các bộ phận được xác định trước theo từng loại thủ tục; hệ thống hỗ trợ cấu hình và quản lý luồng xử lý này.
+    \item Thời hạn xử lý của từng nhiệm vụ và toàn bộ hồ sơ được cấu hình theo quy định hoặc quy trình nghiệp vụ tương ứng. Đồ án không tự đặt ra thời hạn pháp lý.
+    \item Việc yêu cầu bổ sung hồ sơ do cán bộ có thẩm quyền thực hiện. Hệ thống ghi nhận yêu cầu, thông báo và theo dõi trạng thái bổ sung.
+    \item Việc điều chuyển nhiệm vụ khi quá hạn do người có thẩm quyền quyết định; hệ thống chỉ hỗ trợ cảnh báo, ghi nhận và theo dõi quá trình điều phối.
+    \item Prototype sử dụng dữ liệu mô phỏng, không xử lý hồ sơ hành chính thực tế và không kết nối trực tiếp với các hệ thống bên ngoài.
+\end{itemize}
+
+\section{Phân tích yêu cầu hệ thống}
+
+\subsection{Yêu cầu chức năng (Functional Requirements)}
+
+Dựa trên phạm vi nghiệp vụ và các bên liên quan đã xác định, hệ thống cần đáp ứng các yêu cầu chức năng sau:
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|p{1.5cm}|p{3cm}|p{9cm}|}
+\hline
+\textbf{Mã} & \textbf{Chức năng} & \textbf{Mô tả yêu cầu} \\
+\hline
+FR-01 & Tiếp nhận hồ sơ & Cho phép cán bộ Một cửa tạo hồ sơ, ghi nhận thông tin hộ kinh doanh và thành phần hồ sơ được nộp. \\
+\hline
+FR-02 & Kiểm tra và thẩm định & Hỗ trợ cán bộ kiểm tra thành phần hồ sơ, ghi nhận kết quả thẩm định và yêu cầu bổ sung khi cần thiết. \\
+\hline
+FR-03 & Quản lý luồng xử lý & Hỗ trợ luân chuyển hồ sơ qua nhiều bộ phận theo trình tự nghiệp vụ được xác định. \\
+\hline
+FR-04 & Quản lý nhiệm vụ & Ghi nhận nhiệm vụ, bộ phận phụ trách, cán bộ được phân công và trạng thái xử lý tại từng công đoạn. \\
+\hline
+FR-05 & Theo dõi SLA & Quản lý thời hạn xử lý của từng nhiệm vụ và thời hạn giải quyết tổng thể của hồ sơ. \\
+\hline
+FR-06 & Cảnh báo quá hạn & Phát hiện nhiệm vụ sắp đến hạn hoặc quá hạn, gửi thông báo đến các bên liên quan. \\
+\hline
+FR-07 & Quản lý bổ sung hồ sơ & Ghi nhận yêu cầu bổ sung, thông báo cho người nộp và cập nhật tình trạng sau khi hồ sơ được bổ sung. \\
+\hline
+FR-08 & Nhật ký xử lý & Lưu lịch sử tiếp nhận, thẩm định, bàn giao, thay đổi trạng thái và các thao tác xử lý hồ sơ. \\
+\hline
+FR-09 & Tra cứu và giám sát & Cho phép tra cứu trạng thái hồ sơ và cung cấp thông tin tiến độ xử lý cho cán bộ, lãnh đạo. \\
+\hline
+FR-10 & Quản lý tài khoản và phân quyền & Quản lý tài khoản, vai trò và quyền thao tác tương ứng với từng nhóm người dùng. \\
+\hline
+\end{tabular}
+\caption{Danh sách yêu cầu chức năng}
+\label{tab:functional-requirements}
+\end{table}
+\subsection{Yêu cầu phi chức năng (Non-functional Requirements)}
+
+Bên cạnh các chức năng nghiệp vụ, hệ thống cần đáp ứng các yêu cầu phi chức năng nhằm đảm bảo tính an toàn, tin cậy và khả năng vận hành lâu dài.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|p{1.5cm}|p{3cm}|p{9cm}|}
+\hline
+\textbf{Mã} & \textbf{Thuộc tính} & \textbf{Mô tả yêu cầu} \\
+\hline
+NFR-01 & Bảo mật & Hệ thống phải xác thực người dùng và kiểm soát quyền truy cập theo vai trò, bộ phận và nhiệm vụ được phân công. \\
+\hline
+NFR-02 & Toàn vẹn dữ liệu & Thông tin hồ sơ, nhiệm vụ và trạng thái xử lý phải được cập nhật nhất quán, tránh mất hoặc ghi nhận sai dữ liệu khi có nhiều người cùng thao tác. \\
+\hline
+NFR-03 & Khả năng truy vết & Nhật ký xử lý phải ghi nhận được người thực hiện, thời điểm, hành động và thông tin thay đổi để phục vụ kiểm tra. \\
+\hline
+NFR-04 & Khả năng mở rộng & Kiến trúc cần hỗ trợ bổ sung bộ phận, nhiệm vụ và bước xử lý mới mà không phải thiết kế lại toàn bộ hệ thống. \\
+\hline
+NFR-05 & Hiệu năng & Các thao tác phổ biến như tra cứu hồ sơ, cập nhật trạng thái và xem danh sách nhiệm vụ cần có thời gian phản hồi phù hợp với nhu cầu sử dụng. \\
+\hline
+NFR-06 & Khả năng sẵn sàng & Hệ thống cần duy trì khả năng truy cập và hạn chế gián đoạn trong quá trình tiếp nhận, xử lý và theo dõi hồ sơ. \\
+\hline
+\end{tabular}
+\caption{Danh sách yêu cầu phi chức năng}
+\label{tab:non-functional-requirements}
+\end{table}
+
+Các yêu cầu được ưu tiên theo phương pháp MoSCoW nhằm xác định những chức năng cần được tập trung thiết kế và kiểm chứng. Trong đó, nhóm yêu cầu Must đại diện cho các năng lực cốt lõi của hệ thống.
+
+Bảng \ref{tab:acceptance-criteria} trình bày một số yêu cầu trọng tâm được lựa chọn để truy vết xuyên suốt các mô hình kiến trúc và prototype.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|p{1.5cm}|p{4cm}|p{8.5cm}|}
+\hline
+\textbf{Mã} & \textbf{Yêu cầu} & \textbf{Tiêu chí chấp nhận} \\
+\hline
+FR-01 & Tiếp nhận hồ sơ & Cán bộ Một cửa có thể tạo hồ sơ mới, nhập thông tin hộ kinh doanh và ghi nhận thành phần hồ sơ. \\
+\hline
+FR-02 & Kiểm tra và thẩm định & Cán bộ có thể ghi nhận kết quả thẩm định; nếu hồ sơ chưa đầy đủ, hệ thống lưu được yêu cầu bổ sung. \\
+\hline
+FR-03 & Quản lý luồng xử lý & Hồ sơ có thể được chuyển qua các bộ phận theo đúng trình tự đã cấu hình; mỗi lần bàn giao được ghi nhận. \\
+\hline
+FR-05 & Theo dõi SLA & Mỗi nhiệm vụ có thời hạn riêng; hệ thống xác định được trạng thái đúng hạn hoặc quá hạn của nhiệm vụ. \\
+\hline
+FR-06 & Cảnh báo quá hạn & Khi nhiệm vụ sắp đến hạn hoặc quá hạn, hệ thống phát hiện và tạo thông báo tương ứng. \\
+\hline
+FR-07 & Quản lý bổ sung hồ sơ & Người nộp có thể nhận yêu cầu bổ sung; sau khi bổ sung, hồ sơ được cập nhật để tiếp tục quy trình xử lý. \\
+\hline
+FR-08 & Nhật ký xử lý & Có thể tra cứu lịch sử thao tác, người thực hiện, thời điểm và nội dung thay đổi của hồ sơ. \\
+\hline
+NFR-01 & Bảo mật & Người dùng chỉ có thể truy cập và thực hiện các thao tác phù hợp với vai trò và quyền được cấp. \\
+\hline
+NFR-02 & Toàn vẹn dữ liệu & Việc cập nhật và bàn giao nhiệm vụ không làm mất thông tin hồ sơ hoặc tạo ra trạng thái xử lý không hợp lệ. \\
+\hline
+\end{tabular}
+\caption{Bộ yêu cầu trọng tâm và tiêu chí chấp nhận}
+\label{tab:acceptance-criteria}
+\end{table}
